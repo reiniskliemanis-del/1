@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>OVĢ Admin Panelis</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body data-page="admin">
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <header class="app-header admin-header">
+    <div class="admin-header-inner">
+      <a href="index.html" class="glass-btn small-btn">← <span data-i18n="backToSite">Lapa</span></a>
+      <span class="admin-title-badge" data-i18n="adminPanel">OVĢ Admin</span>
+      <div class="admin-header-actions">
+        <button type="button" id="btn-lang-toggle" class="glass-btn small-btn lang-btn">
+          <span id="lang-label">LV</span>
+        </button>
+        <button type="button" id="btn-admin-logout" class="glass-btn small-btn danger-btn hidden" data-i18n="logout">Iziet</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main admin-main">
+    <!-- PIETEIKŠANĀS FORMA -->
+    <section id="admin-login-section" class="glass-card form-card login-card">
+      <h1 class="section-title" data-i18n="adminLoginTitle">Administratora pieslēgšanās</h1>
+      <p class="section-subtitle" data-i18n="adminLoginSubtitle">Pieslēdzies ar savu Supabase administratora kontu.</p>
+
+      <form id="admin-login-form">
+        <div class="form-group">
+          <label for="admin-email" data-i18n="email">E-pasts</label>
+          <input type="email" id="admin-email" class="glass-input" required autocomplete="email" placeholder="admin@ovg.lv" />
+        </div>
+        <div class="form-group">
+          <label for="admin-password" data-i18n="password">Parole</label>
+          <input type="password" id="admin-password" class="glass-input" required autocomplete="current-password" placeholder="••••••••" />
+        </div>
+        <button type="submit" id="btn-admin-login" class="glass-btn primary-btn full-width" data-i18n="loginBtn">Pieslēgties</button>
+      </form>
+      <div id="admin-login-error" class="feedback-banner error hidden"></div>
+    </section>
+
+    <!-- ADMINISTRATORA DARBAVIRSMAS SKATS -->
+    <section id="admin-dashboard-section" class="hidden">
+      <div class="toolbar admin-toolbar">
+        <div class="search-wrap glass-input-wrap">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="admin-search"
+            class="search-input"
+            data-i18n-placeholder="searchPlaceholder"
+            placeholder="Meklēt..."
+            autocomplete="off"
+          />
+        </div>
+      </div>
+
+      <div class="admin-tabs">
+        <button type="button" class="glass-btn tab-btn active" data-status-filter="pending">
+          <span data-i18n="tabPending">Gaidošie</span>
+          <span id="count-pending" class="count-pill">0</span>
+        </button>
+        <button type="button" class="glass-btn tab-btn" data-status-filter="approved">
+          <span data-i18n="tabApproved">Apstiprinātie</span>
+          <span id="count-approved" class="count-pill">0</span>
+        </button>
+        <button type="button" class="glass-btn tab-btn" data-status-filter="all">
+          <span data-i18n="tabAll">Visi</span>
+          <span id="count-all" class="count-pill">0</span>
+        </button>
+      </div>
+
+      <div class="glass-card table-card">
+        <div class="table-scroll">
+          <table class="skills-table admin-table">
+            <thead>
+              <tr>
+                <th data-i18n="colName">Vārds Uzvārds</th>
+                <th data-i18n="colSkills">Prasmes</th>
+                <th data-i18n="colContacts">Kontakti</th>
+                <th data-i18n="colActions">Darbības</th>
+              </tr>
+            </thead>
+            <tbody id="admin-table-body">
+              <tr>
+                <td colspan="4" class="table-state" data-i18n="loading">Ielādē datus...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
