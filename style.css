@@ -141,13 +141,7 @@ body {
   width: 100%;
   max-width: 860px;
   margin: 0 auto;
-  padding: calc(var(--header-height) + 18px) 14px calc(var(--nav-height) + 74px);
-}
-
-@media (min-width: 641px) {
-  .app-main {
-    padding-bottom: calc(var(--nav-height) + 28px);
-  }
+  padding: calc(var(--header-height) + 18px) 14px calc(var(--nav-height) + 28px);
 }
 
 .admin-main {
@@ -873,7 +867,7 @@ body {
 /* Apakšējā navigācijas josla OVĢ krāsās */
 .bottom-nav {
   position: fixed;
-  bottom: 56px;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
   left: 50%;
   transform: translateX(-50%);
   width: calc(100% - 28px);
@@ -890,12 +884,6 @@ body {
   border-radius: 26px;
   box-shadow: 0 12px 32px rgba(18, 20, 25, 0.46);
   padding: 0 8px;
-}
-
-@media (min-width: 641px) {
-  .bottom-nav {
-    bottom: 14px;
-  }
 }
 
 .nav-item {
