@@ -16,7 +16,7 @@
   --radius-md: 13px;
   --radius-sm: 9px;
   --header-height: 82px;
-  --nav-height: 84px;
+  --nav-height: 76px;
 }
 
 *,
@@ -28,24 +28,29 @@
   forced-color-adjust: none;
 }
 
-html,
-body {
-  min-height: 100%;
+html {
+  height: 100%;
+  background-color: #393C44;
   color-scheme: only light;
+}
+
+body {
+  min-height: 100dvh;
+  background-color: #393C44;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-  background: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-deep) 100%);
-  background-attachment: fixed;
   color: var(--cream);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
+/* Fiksēts fona slānis ar paplašinājumu pāri ekrāna malām, lai telefonā nekad neparādītos balts taisnstūris */
 .bg-orbs {
   position: fixed;
-  inset: 0;
+  inset: -80px;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
+  background: linear-gradient(180deg, #464952 0%, #393C44 100%);
 }
 
 .orb {
@@ -59,16 +64,16 @@ body {
   width: 280px;
   height: 280px;
   background: var(--terracotta-dark);
-  top: 120px;
-  right: -90px;
+  top: 200px;
+  right: -10px;
 }
 
 .orb-2 {
   width: 260px;
   height: 260px;
   background: var(--terracotta-light);
-  bottom: 90px;
-  left: -90px;
+  bottom: 170px;
+  left: -10px;
 }
 
 .orb-3 {
@@ -76,7 +81,7 @@ body {
   height: 220px;
   background: #5a5e69;
   top: 48%;
-  right: 18%;
+  right: 24%;
 }
 
 /* Augšējā josla identiskā #9A564B krāsā neatkarīgi no Dark Mode vai Light Mode */
@@ -141,7 +146,7 @@ body {
   width: 100%;
   max-width: 860px;
   margin: 0 auto;
-  padding: calc(var(--header-height) + 18px) 14px calc(var(--nav-height) + 28px);
+  padding: calc(var(--header-height) + 18px) 14px calc(var(--nav-height) + 26px + env(safe-area-inset-bottom, 0px));
 }
 
 .admin-main {
@@ -864,25 +869,25 @@ body {
   border-color: var(--cream);
 }
 
-/* Apakšējā navigācijas josla OVĢ krāsās */
+/* Apakšējā navigācijas josla OVĢ krāsās (nolaista zemāk pie ekrāna apakšas) */
 .bottom-nav {
   position: fixed;
-  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(6px + env(safe-area-inset-bottom, 0px));
   left: 50%;
   transform: translateX(-50%);
-  width: calc(100% - 28px);
+  width: calc(100% - 24px);
   max-width: 460px;
-  height: 68px;
+  height: 62px;
   z-index: 60;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   align-items: center;
-  background: rgba(57, 60, 68, 0.92);
+  background: rgba(57, 60, 68, 0.94);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
   border: 1px solid var(--glass-border-accent);
-  border-radius: 26px;
-  box-shadow: 0 12px 32px rgba(18, 20, 25, 0.46);
+  border-radius: 24px;
+  box-shadow: 0 10px 28px rgba(18, 20, 25, 0.5);
   padding: 0 8px;
 }
 
@@ -891,14 +896,14 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
+  gap: 2px;
   background: none;
   border: none;
   color: var(--cream-muted);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 650;
   cursor: pointer;
-  padding: 6px 4px;
+  padding: 4px;
   transition: color 0.2s ease, transform 0.15s ease;
 }
 
@@ -911,8 +916,8 @@ body {
 }
 
 .add-circle {
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -920,7 +925,7 @@ body {
   background: linear-gradient(135deg, var(--terracotta-dark), var(--terracotta-light));
   border: 1px solid rgba(239, 229, 224, 0.5);
   color: var(--cream);
-  margin-top: -16px;
+  margin-top: -12px;
   box-shadow: 0 6px 18px rgba(154, 86, 75, 0.6);
 }
 
