@@ -14,7 +14,6 @@ const I18N = {
     filter: "Filtrēt",
     filterTitle: "Filtrēt pēc nozares",
     allCategories: "Visas nozares",
-    giftFilter: "🎁 Piemērots dāvanām vai svētkiem",
     searchPlaceholder: "Meklēt pakalpojumu, vārdu vai nozari...",
     loading: "Ielādē datus...",
     noResults: "Neviens sludinājums netika atrasts.",
@@ -24,7 +23,7 @@ const I18N = {
     adTypeOffer: "Piedāvāju pakalpojumu",
     adTypeCollab: "Meklēju sadarbību",
     priceLabel: "Cena",
-    pricePh: "Piem., 10 € / Bezmaksas",
+    pricePh: "Piem., 10 EUR / Bezmaksas",
     serviceTitleLabel: "Pakalpojuma nosaukums",
     serviceTitlePh: "Piemēram, palīdzība ģeometrijā",
     categoryLabel: "Nozare",
@@ -47,7 +46,6 @@ const I18N = {
     contactNote: "Norādi vismaz vienu kontaktu, pa kuru ar tevi var sazināties.",
     descriptionLabel: "Apraksts",
     descriptionPh: "Ko piedāvā un kā pakalpojums notiek?",
-    giftSuitableLabel: "Piemērots dāvanām vai svētkiem",
     imageLabel: "Attēls (pēc izvēles)",
     imageHint: "JPG, PNG vai WebP, līdz 10 MB.",
     submitBtn: "Publicēt sludinājumu",
@@ -66,7 +64,6 @@ const I18N = {
     deleteProfileBtn: "Dzēst profilu",
     profileBioLabel: "Par mani / prasmes (pēc izvēles)",
     profileBioPh: "Īss apraksts par taviem hobijiem vai prasmēm...",
-    profileSavedMsg: "Profils saglabāts šajā ierīcē!",
     mySubmissionsTitle: "Mani iesūtītie sludinājumi",
     statusPending: "Gaida apstiprinājumu",
     statusApproved: "Apstiprināts",
@@ -79,6 +76,8 @@ const I18N = {
     successSubmit: "Paldies! Tavs sludinājums ir nosūtīts un parādīsies publiskajā lapā pēc administratora apstiprināšanas.",
     backToSite: "Lapa",
     adminPanel: "OVĢ Admin",
+    adminModeActive: "Administratora režīms aktīvs",
+    deleteFromHomeBtn: "✕ Dzēst no lapas",
     logout: "Iziet",
     adminLoginTitle: "Administratora pieslēgšanās",
     adminLoginSubtitle: "Pieslēdzies ar savu Supabase administratora kontu.",
@@ -90,14 +89,13 @@ const I18N = {
     tabAll: "Visi",
     approveBtn: "Apstiprināt",
     deleteBtn: "Dzēst",
-    confirmDelete: "Vai tiešām vēlies dzēst šo sludinājumu?",
+    confirmDelete: "Vai tiešām vēlies neatgriezeniski dzēst šo sludinājumu no lapas?",
     confirmDeleteProfile: "Vai tiešām vēlies dzēst saglabāto profilu no šīs ierīces?"
   },
   en: {
     filter: "Filter",
     filterTitle: "Filter by industry",
     allCategories: "All industries",
-    giftFilter: "🎁 Suitable for gifts or holidays",
     searchPlaceholder: "Search service, name, or industry...",
     loading: "Loading data...",
     noResults: "No listings found.",
@@ -107,7 +105,7 @@ const I18N = {
     adTypeOffer: "Offering a service",
     adTypeCollab: "Looking for collaboration",
     priceLabel: "Price",
-    pricePh: "e.g., 10 € / Free",
+    pricePh: "e.g., 10 EUR / Free",
     serviceTitleLabel: "Service title",
     serviceTitlePh: "e.g., Geometry tutoring",
     categoryLabel: "Industry",
@@ -130,7 +128,6 @@ const I18N = {
     contactNote: "Provide at least one contact method so people can reach you.",
     descriptionLabel: "Description",
     descriptionPh: "What do you offer and how does it work?",
-    giftSuitableLabel: "Suitable for gifts or holidays",
     imageLabel: "Image (optional)",
     imageHint: "JPG, PNG, or WebP, up to 10 MB.",
     submitBtn: "Publish listing",
@@ -149,7 +146,6 @@ const I18N = {
     deleteProfileBtn: "Delete profile",
     profileBioLabel: "About me / skills (optional)",
     profileBioPh: "Short description of your hobbies or skills...",
-    profileSavedMsg: "Profile saved on this device!",
     mySubmissionsTitle: "My submitted listings",
     statusPending: "Pending approval",
     statusApproved: "Approved",
@@ -162,6 +158,8 @@ const I18N = {
     successSubmit: "Thank you! Your listing has been submitted and will appear publicly once approved by an admin.",
     backToSite: "Site",
     adminPanel: "OVĢ Admin",
+    adminModeActive: "Admin mode active",
+    deleteFromHomeBtn: "✕ Delete from site",
     logout: "Logout",
     adminLoginTitle: "Admin Login",
     adminLoginSubtitle: "Sign in with your Supabase administrator account.",
@@ -173,13 +171,13 @@ const I18N = {
     tabAll: "All",
     approveBtn: "Approve",
     deleteBtn: "Delete",
-    confirmDelete: "Are you sure you want to delete this listing?",
+    confirmDelete: "Are you sure you want to permanently delete this listing from the site?",
     confirmDeleteProfile: "Are you sure you want to delete your saved profile from this device?"
   }
 };
 
 // =====================================================================
-// 3. NOZARES UN TĒMAS (pēc pievienotajiem attēliem)
+// 3. NOZARES UN TĒMAS
 // =====================================================================
 const CATEGORIES = [
   {
@@ -277,10 +275,11 @@ const CATEGORIES = [
 let currentLang = localStorage.getItem("ovg_lang") || "lv";
 let approvedEntries = [];
 let adminEntries = [];
-let activeCategoryFilter = "all"; // "all" | "gift" | category.id
+let activeCategoryFilter = "all";
 let adminStatusFilter = "pending";
 let selectedImageDataUrl = "";
 let isEditingProfile = false;
+let isPublicAdmin = false;
 
 function t(key) {
   return (I18N[currentLang] && I18N[currentLang][key]) || key;
@@ -306,8 +305,50 @@ function generateUUID() {
   });
 }
 
+function formatPriceDisplay(rawPrice) {
+  const clean = String(rawPrice || "").trim();
+  if (!clean) return "";
+  // Ja ir skaitlis un vēl nav pievienots EUR vai € simbols, pieliekam " EUR"
+  if (/\d/.test(clean) && !/(eur|€)/i.test(clean)) {
+    return `${clean} EUR`;
+  }
+  return clean;
+}
+
+function buildPhoneHref(rawPhone) {
+  let digits = String(rawPhone || "").replace(/[^\d+]/g, "");
+  // Ja nejauši ievadīts kā "371+26513164", pārvēršam par "+37126513164"
+  if (/^\d+\+/.test(digits)) {
+    digits = "+" + digits.replace(/\+/g, "");
+  }
+  return `tel:${digits}`;
+}
+
+function isMobileDevice() {
+  return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "");
+}
+
+function renderContactsHtml(email, phone) {
+  const parts = [];
+  if (phone && phone.trim()) {
+    const cleanPhone = phone.trim();
+    const telHref = buildPhoneHref(cleanPhone);
+    parts.push(`<a href="${escapeHtml(telHref)}" class="contact-link">☎ ${escapeHtml(cleanPhone)}</a>`);
+  }
+  if (email && email.trim()) {
+    const cleanEmail = email.trim();
+    const isGmail = /@gmail\.com$/i.test(cleanEmail);
+    if (isGmail && !isMobileDevice()) {
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(cleanEmail)}`;
+      parts.push(`<a href="${gmailUrl}" target="_blank" rel="noopener noreferrer" class="contact-link">✉ ${escapeHtml(cleanEmail)}</a>`);
+    } else {
+      parts.push(`<a href="mailto:${encodeURIComponent(cleanEmail)}" class="contact-link">✉ ${escapeHtml(cleanEmail)}</a>`);
+    }
+  }
+  return parts.join("");
+}
+
 function getCategoryLabel(catId) {
-  if (catId === "gift") return t("giftFilter");
   const found = CATEGORIES.find((c) => c.id === catId);
   return found ? found[currentLang] : catId;
 }
@@ -331,20 +372,6 @@ function getProfileTypeLabel(type) {
 
 function getAdTypeLabel(type) {
   return type === "collab" ? t("adTypeCollab") : t("adTypeOffer");
-}
-
-function renderContactsHtml(email, phone) {
-  const parts = [];
-  if (phone && phone.trim()) {
-    const cleanPhone = phone.trim();
-    const telHref = cleanPhone.replace(/[^\d+]/g, "");
-    parts.push(`<a href="tel:${escapeHtml(telHref)}" class="contact-link">☎ ${escapeHtml(cleanPhone)}</a>`);
-  }
-  if (email && email.trim()) {
-    const cleanEmail = email.trim();
-    parts.push(`<a href="mailto:${encodeURIComponent(cleanEmail)}" class="contact-link">✉ ${escapeHtml(cleanEmail)}</a>`);
-  }
-  return parts.join("");
 }
 
 function getSavedProfile() {
@@ -407,7 +434,7 @@ function toggleLanguage() {
 // =====================================================================
 // 5. PUBLISKĀ LAPA (index.html)
 // =====================================================================
-function initPublicPage() {
+async function initPublicPage() {
   // Hide-on-scroll logo animācija
   const header = document.getElementById("main-header");
   let lastScrollY = window.scrollY;
@@ -463,12 +490,30 @@ function initPublicPage() {
     document.getElementById("custom-topic-wrap").classList.toggle("hidden", val !== "__custom__");
   });
 
-  // Attēla augšupielāde un saspiešana
+  // Attēla augšupielāde
   document.getElementById("input-image").addEventListener("change", handleImageSelect);
   document.getElementById("btn-remove-image").addEventListener("click", clearSelectedImage);
 
   // Sludinājuma nosūtīšana
   document.getElementById("create-ad-form").addEventListener("submit", handleAdSubmit);
+
+  // Administratora sesijas pārbaude galvenajā lapā
+  const logoutBtn = document.getElementById("btn-public-admin-logout");
+  if (logoutBtn) {
+    logoutBtn.addEventListener("click", async () => {
+      await sb.auth.signOut();
+      isPublicAdmin = false;
+      document.getElementById("public-admin-bar").classList.add("hidden");
+      renderPublicListings();
+    });
+  }
+
+  const { data: { session } } = await sb.auth.getSession();
+  isPublicAdmin = Boolean(session);
+  const adminBar = document.getElementById("public-admin-bar");
+  if (adminBar) {
+    adminBar.classList.toggle("hidden", !isPublicAdmin);
+  }
 
   applyTranslations();
   prefillFormFromProfile();
@@ -572,7 +617,6 @@ function handleImageSelect(e) {
 
   feedback.classList.add("hidden");
 
-  // Automātiski samazinām un saspiežam attēlu ātrai saglabāšanai datubāzē
   const reader = new FileReader();
   reader.onload = (ev) => {
     const img = new Image();
@@ -636,6 +680,7 @@ function renderAdCardHtml(row, extraFooterHtml = "") {
   const topicText = getTopicLabel(row.category, row.topic);
   const catLabel = getCategoryLabel(row.category);
   const profileLabel = getProfileTypeLabel(row.profile_type);
+  const formattedPrice = formatPriceDisplay(row.price);
 
   return `
     <article class="glass-card ad-card">
@@ -643,9 +688,8 @@ function renderAdCardHtml(row, extraFooterHtml = "") {
         <div class="ad-badges">
           <span class="pill ${typeClass}">${escapeHtml(getAdTypeLabel(row.ad_type))}</span>
           <span class="pill">${escapeHtml(catLabel)}${topicText ? ` · ${escapeHtml(topicText)}` : ""}</span>
-          ${row.gift_suitable ? `<span class="pill pill-gift">🎁 ${escapeHtml(t("giftSuitableLabel"))}</span>` : ""}
         </div>
-        ${row.price ? `<span class="pill pill-price">${escapeHtml(row.price)}</span>` : ""}
+        ${formattedPrice ? `<span class="pill pill-price">${escapeHtml(formattedPrice)}</span>` : ""}
       </div>
 
       <h2 class="ad-title">${escapeHtml(row.title)}</h2>
@@ -673,8 +717,7 @@ function renderPublicListings() {
   const query = (document.getElementById("home-search")?.value || "").trim().toLowerCase();
 
   const filtered = approvedEntries.filter((row) => {
-    if (activeCategoryFilter === "gift" && !row.gift_suitable) return false;
-    if (activeCategoryFilter !== "all" && activeCategoryFilter !== "gift" && row.category !== activeCategoryFilter) {
+    if (activeCategoryFilter !== "all" && row.category !== activeCategoryFilter) {
       return false;
     }
 
@@ -684,7 +727,7 @@ function renderPublicListings() {
       row.title,
       row.author_name,
       row.description,
-      row.price,
+      formatPriceDisplay(row.price),
       getCategoryLabel(row.category),
       getTopicLabel(row.category, row.topic),
       getProfileTypeLabel(row.profile_type)
@@ -700,7 +743,44 @@ function renderPublicListings() {
     return;
   }
 
-  container.innerHTML = filtered.map((row) => renderAdCardHtml(row)).join("");
+  container.innerHTML = filtered
+    .map((row) => {
+      const adminDeleteFooter = isPublicAdmin
+        ? `
+          <div class="ad-footer" style="justify-content: flex-end;">
+            <button type="button" class="btn-delete" data-public-delete-id="${row.id}">
+              ${escapeHtml(t("deleteFromHomeBtn"))}
+            </button>
+          </div>
+        `
+        : "";
+      return renderAdCardHtml(row, adminDeleteFooter);
+    })
+    .join("");
+
+  if (isPublicAdmin) {
+    container.querySelectorAll("[data-public-delete-id]").forEach((btn) => {
+      btn.addEventListener("click", () => deleteFromPublicPage(btn.dataset.publicDeleteId));
+    });
+  }
+}
+
+async function deleteFromPublicPage(id) {
+  if (!window.confirm(t("confirmDelete"))) return;
+
+  const { error } = await sb
+    .from("ovg_skills")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    alert(`${t("errSubmit")}: ${error.message}`);
+    return;
+  }
+
+  approvedEntries = approvedEntries.filter((item) => item.id !== id);
+  renderPublicListings();
+  renderProfileView();
 }
 
 function openFilterModal() {
@@ -708,7 +788,6 @@ function openFilterModal() {
 
   const options = [
     { id: "all", label: t("allCategories") },
-    { id: "gift", label: t("giftFilter") },
     ...CATEGORIES.map((c) => ({ id: c.id, label: c[currentLang] }))
   ];
 
@@ -764,7 +843,7 @@ async function handleAdSubmit(e) {
   }
 
   const adType = document.getElementById("input-ad-type").value;
-  const price = document.getElementById("input-price").value.trim();
+  const price = formatPriceDisplay(document.getElementById("input-price").value);
   const title = document.getElementById("input-title").value.trim();
   const category = document.getElementById("input-category").value;
   const rawTopic = document.getElementById("input-topic").value;
@@ -775,7 +854,6 @@ async function handleAdSubmit(e) {
   const email = document.getElementById("input-email").value.trim();
   const phone = document.getElementById("input-phone").value.trim();
   const description = document.getElementById("input-description").value.trim();
-  const giftSuitable = document.getElementById("input-gift-suitable").checked;
 
   if (!title || !category || !profileType || !authorName) {
     feedback.textContent = t("errRequiredFields");
@@ -810,7 +888,7 @@ async function handleAdSubmit(e) {
     email: email,
     phone: phone,
     description: description,
-    gift_suitable: giftSuitable,
+    gift_suitable: false,
     image_url: selectedImageDataUrl || "",
     status: "pending"
   };
@@ -831,7 +909,6 @@ async function handleAdSubmit(e) {
     return;
   }
 
-  // Automātiski saglabājam profilu šajā ierīcē, ja tāda vēl nebija
   const existingProfile = getSavedProfile();
   saveLocalProfile({
     profile_type: profileType,
@@ -841,7 +918,6 @@ async function handleAdSubmit(e) {
     bio: existingProfile ? existingProfile.bio : ""
   });
 
-  // Saglabājam arī pašu sludinājumu lokālajā sarakstā statusa sekošanai
   addLocalSubmission(payload);
 
   e.target.reset();
@@ -905,7 +981,7 @@ function renderProfileView() {
 
         <div class="form-group">
           <label for="prof-phone">${escapeHtml(t("phoneLabel"))}</label>
-          <input type="tel" id="prof-phone" class="glass-input" maxlength="30" value="${escapeHtml(p.phone)}" placeholder="+371" />
+          <input type="tel" id="prof-phone" class="glass-input" maxlength="30" value="${escapeHtml(p.phone)}" placeholder="+371 20000000" />
         </div>
 
         <div class="form-group">
@@ -990,7 +1066,6 @@ function renderProfileView() {
     });
   }
 
-  // Rādām arī šajā ierīcē iesūtītos sludinājumus ar reālo statusu
   const submissions = getLocalSubmissions();
   if (submissions.length === 0) {
     subSection.classList.add("hidden");
@@ -1114,6 +1189,7 @@ function renderAdminListings() {
       row.email,
       row.phone,
       row.description,
+      formatPriceDisplay(row.price),
       getCategoryLabel(row.category),
       getTopicLabel(row.category, row.topic)
     ]
