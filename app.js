@@ -1,5 +1,5 @@
 // =====================================================================
-// 1. SUPABASE KONFIGURĀCIJA — IELĪMĒ SAVAS ATSLĒGAS ŠEIT
+// 1. SUPABASE KONFIGURĀCIJA
 // =====================================================================
 const SUPABASE_URL = "https://gcgbzqrhgtdvshttcovp.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_czug7JnGiNbOt9a5P5G8_A_tX6JUnYF";
@@ -12,279 +12,264 @@ const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const I18N = {
   lv: {
     filter: "Filtrēt",
-    filterTitle: "Filtrēt pēc kategorijas",
-    allCategories: "Visas kategorijas",
-    searchPlaceholder: "Meklēt vārdu, uzvārdu vai prasmi...",
-    colName: "Vārds Uzvārds",
-    colSkills: "Prasmes",
-    colContacts: "Kontakti",
-    colActions: "Darbības",
+    filterTitle: "Filtrēt pēc nozares",
+    allCategories: "Visas nozares",
+    giftFilter: "🎁 Piemērots dāvanām vai svētkiem",
+    searchPlaceholder: "Meklēt pakalpojumu, vārdu vai nozari...",
     loading: "Ielādē datus...",
-    noResults: "Neviens ieraksts netika atrasts.",
-    createTitle: "Pievienot savas prasmes",
+    noResults: "Neviens sludinājums netika atrasts.",
+    createTitle: "Pievienot sludinājumu",
     createSubtitle: "Aizpildi anketu, lai citi OVĢ skolēni un absolventi varētu tevi atrast.",
-    firstName: "Vārds",
-    firstNamePh: "Piem., Jānis",
-    lastName: "Uzvārds",
-    lastNamePh: "Piem., Bērziņš",
-    contactLabel: "Kontakti (telefons vai e-pasts)",
-    contactPh: "+371 20000000 vai vards@gmail.com",
-    detectedPhone: "Atpazīts: Telefons",
-    detectedEmail: "Atpazīts: E-pasts",
-    skillsLabel: "Prasmes",
-    chooseSkills: "Izvēlēties prasmes",
-    submitBtn: "Iesniegt apstiprināšanai",
-    submitting: "Nosūta...",
-    back: "Atpakaļ",
-    addCustomSkill: "Pievienot savu prasmi",
-    customSkillPh: "Ieraksti savu prasmi...",
-    add: "Pievienot",
-    done: "Gatavs",
+    adTypeLabel: "Sludinājuma veids",
+    adTypeOffer: "Piedāvāju pakalpojumu",
+    adTypeCollab: "Meklēju sadarbību",
+    priceLabel: "Cena",
+    pricePh: "Piem., 10 € / Bezmaksas",
+    serviceTitleLabel: "Pakalpojuma nosaukums",
+    serviceTitlePh: "Piemēram, palīdzība ģeometrijā",
+    categoryLabel: "Nozare",
+    chooseCategory: "Izvēlies nozari",
+    topicLabel: "Tēma (pēc izvēles)",
+    chooseCategoryFirst: "Vispirms izvēlies nozari",
+    noTopic: "Bez tēmas",
+    customTopicOption: "+ Cita tēma (ierakstīt savu)",
+    customTopicLabel: "Tava tēma",
+    customTopicPh: "Ieraksti savu tēmu...",
+    profileTypeLabel: "Profila tips",
+    chooseProfileType: "Izvēlies profilu",
+    profileStudent: "Skolēns",
+    profileAlumni: "Absolvents",
+    authorNameLabel: "Vārds vai segvārds",
+    authorNamePh: "Piem., Reinis B.",
+    emailLabel: "E-pasta adrese",
+    emailPh: "vards@gmail.com",
+    phoneLabel: "Tālruņa numurs",
+    contactNote: "Norādi vismaz vienu kontaktu, pa kuru ar tevi var sazināties.",
+    descriptionLabel: "Apraksts",
+    descriptionPh: "Ko piedāvā un kā pakalpojums notiek?",
+    giftSuitableLabel: "Piemērots dāvanām vai svētkiem",
+    imageLabel: "Attēls (pēc izvēles)",
+    imageHint: "JPG, PNG vai WebP, līdz 10 MB.",
+    submitBtn: "Publicēt sludinājumu",
+    submitting: "Publicē...",
     navHome: "Sākums",
     navCreate: "Pievienot",
     navProfile: "Profils",
     profileTitle: "Mans profils",
-    profileSubtitle: "Tava iesūtītā informācija šajā ierīcē",
-    profileEmpty: "Tu vēl neesi pievienojis savas prasmes šajā ierīcē.",
-    profileGoCreate: "Pievienot prasmes tagad",
-    profileClear: "Dzēst lokālo profilu",
-    statusLabel: "Statuss",
-    statusPending: "Gaida administratora apstiprinājumu",
-    statusApproved: "Apstiprināts un redzams lapā",
-    errFillAll: "Lūdzu, aizpildi vārdu, uzvārdu, kontaktus un izvēlies vismaz vienu prasmi.",
-    errInvalidContact: "Lūdzu, ievadi derīgu telefona numuru vai e-pasta adresi.",
-    errSubmit: "Radās kļūda saglabājot. Pārbaudi interneta savienojumu vai Supabase atslēgas.",
-    successSubmit: "Paldies! Tavs pieteikums ir saņemts un parādīsies publiskajā lapā pēc administratora apstiprināšanas.",
+    profileSubtitle: "Saglabāts automātiski šajā ierīcē",
+    profileEmptyTitle: "Tev vēl nav izveidots profils šajā ierīcē",
+    profileEmptyDesc: "Izveido profilu vienreiz — tas automātiski saglabāsies šajā ierīcē un aizpildīs tavus datus jaunajos sludinājumos.",
+    createProfileBtn: "Izveidot profilu",
+    saveProfileBtn: "Saglabāt profilu",
+    editProfileBtn: "Rediģēt profilu",
+    cancelBtn: "Atcelt",
+    deleteProfileBtn: "Dzēst profilu",
+    profileBioLabel: "Par mani / prasmes (pēc izvēles)",
+    profileBioPh: "Īss apraksts par taviem hobijiem vai prasmēm...",
+    profileSavedMsg: "Profils saglabāts šajā ierīcē!",
+    mySubmissionsTitle: "Mani iesūtītie sludinājumi",
+    statusPending: "Gaida apstiprinājumu",
+    statusApproved: "Apstiprināts",
+    errRequiredFields: "Lūdzu, aizpildi pakalpojuma nosaukumu, nozari, profila tipu un vārdu/segvārdu.",
+    errNoContact: "Lūdzu, norādi vismaz vienu kontaktu (e-pastu vai tālruņa numuru).",
+    errInvalidEmail: "Lūdzu, ievadi derīgu e-pasta adresi.",
+    errImageSize: "Attēls ir pārāk liels (maksimums 10 MB).",
+    errImageType: "Atbalstītie formāti: JPG, PNG vai WebP.",
+    errSubmit: "Radās kļūda saglabājot",
+    successSubmit: "Paldies! Tavs sludinājums ir nosūtīts un parādīsies publiskajā lapā pēc administratora apstiprināšanas.",
     backToSite: "Lapa",
     adminPanel: "OVĢ Admin",
     logout: "Iziet",
     adminLoginTitle: "Administratora pieslēgšanās",
     adminLoginSubtitle: "Pieslēdzies ar savu Supabase administratora kontu.",
-    email: "E-pasts",
     password: "Parole",
     loginBtn: "Pieslēgties",
     loginError: "Nepareizs e-pasts vai parole.",
     tabPending: "Gaidošie",
     tabApproved: "Apstiprinātie",
     tabAll: "Visi",
-    confirmDelete: "Vai tiešām vēlies dzēst šo ierakstu?",
-    customCategory: "Citas prasmes"
+    approveBtn: "Apstiprināt",
+    deleteBtn: "Dzēst",
+    confirmDelete: "Vai tiešām vēlies dzēst šo sludinājumu?",
+    confirmDeleteProfile: "Vai tiešām vēlies dzēst saglabāto profilu no šīs ierīces?"
   },
   en: {
     filter: "Filter",
-    filterTitle: "Filter by category",
-    allCategories: "All categories",
-    searchPlaceholder: "Search name, surname, or skill...",
-    colName: "Name Surname",
-    colSkills: "Skills",
-    colContacts: "Contacts",
-    colActions: "Actions",
+    filterTitle: "Filter by industry",
+    allCategories: "All industries",
+    giftFilter: "🎁 Suitable for gifts or holidays",
+    searchPlaceholder: "Search service, name, or industry...",
     loading: "Loading data...",
-    noResults: "No entries found.",
-    createTitle: "Add your skills",
+    noResults: "No listings found.",
+    createTitle: "Add a listing",
     createSubtitle: "Fill out the form so other OVĢ students and alumni can find you.",
-    firstName: "First Name",
-    firstNamePh: "e.g., Janis",
-    lastName: "Last Name",
-    lastNamePh: "e.g., Berzins",
-    contactLabel: "Contacts (phone or email)",
-    contactPh: "+371 20000000 or name@gmail.com",
-    detectedPhone: "Detected: Phone",
-    detectedEmail: "Detected: Email",
-    skillsLabel: "Skills",
-    chooseSkills: "Choose skills",
-    submitBtn: "Submit for approval",
-    submitting: "Submitting...",
-    back: "Back",
-    addCustomSkill: "Add custom skill",
-    customSkillPh: "Type your skill...",
-    add: "Add",
-    done: "Done",
+    adTypeLabel: "Listing type",
+    adTypeOffer: "Offering a service",
+    adTypeCollab: "Looking for collaboration",
+    priceLabel: "Price",
+    pricePh: "e.g., 10 € / Free",
+    serviceTitleLabel: "Service title",
+    serviceTitlePh: "e.g., Geometry tutoring",
+    categoryLabel: "Industry",
+    chooseCategory: "Choose industry",
+    topicLabel: "Topic (optional)",
+    chooseCategoryFirst: "Choose an industry first",
+    noTopic: "No topic",
+    customTopicOption: "+ Other topic (type your own)",
+    customTopicLabel: "Your topic",
+    customTopicPh: "Type your topic...",
+    profileTypeLabel: "Profile type",
+    chooseProfileType: "Choose profile",
+    profileStudent: "Student",
+    profileAlumni: "Alumni",
+    authorNameLabel: "Name or nickname",
+    authorNamePh: "e.g., Reinis B.",
+    emailLabel: "Email address",
+    emailPh: "name@gmail.com",
+    phoneLabel: "Phone number",
+    contactNote: "Provide at least one contact method so people can reach you.",
+    descriptionLabel: "Description",
+    descriptionPh: "What do you offer and how does it work?",
+    giftSuitableLabel: "Suitable for gifts or holidays",
+    imageLabel: "Image (optional)",
+    imageHint: "JPG, PNG, or WebP, up to 10 MB.",
+    submitBtn: "Publish listing",
+    submitting: "Publishing...",
     navHome: "Home",
     navCreate: "Add",
     navProfile: "Profile",
     profileTitle: "My Profile",
-    profileSubtitle: "Your submitted information on this device",
-    profileEmpty: "You haven't added your skills on this device yet.",
-    profileGoCreate: "Add skills now",
-    profileClear: "Clear local profile",
-    statusLabel: "Status",
-    statusPending: "Pending admin approval",
-    statusApproved: "Approved & live on site",
-    errFillAll: "Please fill in first name, last name, contact, and select at least one skill.",
-    errInvalidContact: "Please enter a valid phone number or email address.",
-    errSubmit: "Error saving data. Check your internet connection or Supabase keys.",
-    successSubmit: "Thank you! Your submission has been received and will appear publicly once approved by an admin.",
+    profileSubtitle: "Saved automatically on this device",
+    profileEmptyTitle: "You don't have a profile on this device yet",
+    profileEmptyDesc: "Create your profile once — it stays saved on this device and auto-fills your info in new listings.",
+    createProfileBtn: "Create profile",
+    saveProfileBtn: "Save profile",
+    editProfileBtn: "Edit profile",
+    cancelBtn: "Cancel",
+    deleteProfileBtn: "Delete profile",
+    profileBioLabel: "About me / skills (optional)",
+    profileBioPh: "Short description of your hobbies or skills...",
+    profileSavedMsg: "Profile saved on this device!",
+    mySubmissionsTitle: "My submitted listings",
+    statusPending: "Pending approval",
+    statusApproved: "Approved",
+    errRequiredFields: "Please fill in the title, industry, profile type, and your name/nickname.",
+    errNoContact: "Please provide at least one contact method (email or phone number).",
+    errInvalidEmail: "Please enter a valid email address.",
+    errImageSize: "Image is too large (max 10 MB).",
+    errImageType: "Supported formats: JPG, PNG, or WebP.",
+    errSubmit: "Error saving data",
+    successSubmit: "Thank you! Your listing has been submitted and will appear publicly once approved by an admin.",
     backToSite: "Site",
     adminPanel: "OVĢ Admin",
     logout: "Logout",
     adminLoginTitle: "Admin Login",
     adminLoginSubtitle: "Sign in with your Supabase administrator account.",
-    email: "Email",
     password: "Password",
     loginBtn: "Sign In",
     loginError: "Invalid email or password.",
     tabPending: "Pending",
     tabApproved: "Approved",
     tabAll: "All",
-    confirmDelete: "Are you sure you want to delete this entry?",
-    customCategory: "Other Skills"
+    approveBtn: "Approve",
+    deleteBtn: "Delete",
+    confirmDelete: "Are you sure you want to delete this listing?",
+    confirmDeleteProfile: "Are you sure you want to delete your saved profile from this device?"
   }
 };
 
 // =====================================================================
-// 3. DAUDZLĪMEŅU PRASMJU KATALOGS (Kategorija -> Apakškategorija -> Prasmes)
+// 3. NOZARES UN TĒMAS (pēc pievienotajiem attēliem)
 // =====================================================================
-const SKILL_TREE = [
+const CATEGORIES = [
   {
-    id: "it",
-    lv: "IT & Tehnoloģijas",
-    en: "IT & Technology",
-    subcategories: [
-      {
-        id: "it_dev",
-        lv: "Programmatūras izstrāde",
-        en: "Software Development",
-        skills: [
-          { id: "it_web", lv: "Mājaslapu izstrāde (HTML/CSS/JS)", en: "Web Development (HTML/CSS/JS)" },
-          { id: "it_python", lv: "Python programmēšana", en: "Python Programming" },
-          { id: "it_mobile", lv: "Mobilo lietotņu izstrāde", en: "Mobile App Development" },
-          { id: "it_games", lv: "Spēļu izstrāde", en: "Game Development" }
-        ]
-      },
-      {
-        id: "it_support",
-        lv: "Datori un tehnika",
-        en: "Computers & Hardware",
-        skills: [
-          { id: "it_pc_repair", lv: "Datoru remonts un komplektēšana", en: "PC Repair & Building" },
-          { id: "it_3dprint", lv: "3D modelēšana un drukāšana", en: "3D Modeling & Printing" },
-          { id: "it_ai", lv: "MI (AI) rīki un automatizācija", en: "AI Tools & Automation" }
-        ]
-      }
+    id: "gifts",
+    lv: "Dāvanas un svētki",
+    en: "Gifts & Celebrations",
+    topics: [
+      { id: "handmade", lv: "Rokdarbi un personalizētas dāvanas", en: "Handmade & Personalized Gifts" },
+      { id: "decor", lv: "Svētku noformējums", en: "Event Decorations" },
+      { id: "baking", lv: "Kūkas un saldumi", en: "Cakes & Sweets" },
+      { id: "cards", lv: "Apsveikuma kartītes un iesaiņošana", en: "Greeting Cards & Wrapping" }
     ]
   },
   {
-    id: "study",
-    lv: "Mācības & Zinātne",
-    en: "Studies & Science",
-    subcategories: [
-      {
-        id: "study_stem",
-        lv: "Eksaktie priekšmeti",
-        en: "STEM Subjects",
-        skills: [
-          { id: "study_math", lv: "Matemātikas privātstundas", en: "Math Tutoring" },
-          { id: "study_physics", lv: "Fizikas palīdzība", en: "Physics Tutoring" },
-          { id: "study_chem", lv: "Ķīmijas palīdzība", en: "Chemistry Tutoring" },
-          { id: "study_bio", lv: "Bioloģijas palīdzība", en: "Biology Tutoring" }
-        ]
-      },
-      {
-        id: "study_lang",
-        lv: "Valodas un teksti",
-        en: "Languages & Writing",
-        skills: [
-          { id: "study_en", lv: "Angļu valodas konsultācijas", en: "English Tutoring" },
-          { id: "study_de", lv: "Vācu valodas konsultācijas", en: "German Tutoring" },
-          { id: "study_essay", lv: "Eseju un ZPD rediģēšana", en: "Essay & Research Paper Editing" }
-        ]
-      }
+    id: "career",
+    lv: "Karjera",
+    en: "Career",
+    topics: [
+      { id: "cv", lv: "CV un motivācijas vēstules", en: "CV & Cover Letters" },
+      { id: "mentoring", lv: "Studiju un profesijas izvēles konsultācijas", en: "Study & Career Mentoring" },
+      { id: "interviews", lv: "Gatavošanās intervijām", en: "Interview Prep" }
+    ]
+  },
+  {
+    id: "studies",
+    lv: "Mācības",
+    en: "Studies",
+    topics: [
+      { id: "math", lv: "Matemātika un ģeometrija", en: "Math & Geometry" },
+      { id: "physics", lv: "Fizika", en: "Physics" },
+      { id: "chemistry", lv: "Ķīmija un bioloģija", en: "Chemistry & Biology" },
+      { id: "languages", lv: "Valodas (LV, EN, DE)", en: "Languages (LV, EN, DE)" },
+      { id: "zpd", lv: "ZPD, esejas un prezentācijas", en: "Research Papers & Presentations" }
+    ]
+  },
+  {
+    id: "practical",
+    lv: "Praktiskā palīdzība",
+    en: "Practical Help",
+    topics: [
+      { id: "repair", lv: "Tehnikas un velo remonts", en: "Tech & Bike Repair" },
+      { id: "yard", lv: "Mājas un pagalma darbi", en: "Home & Yard Work" },
+      { id: "pets", lv: "Dzīvnieku pieskatīšana", en: "Pet Sitting" },
+      { id: "events_help", lv: "Palīdzība pasākumos", en: "Event Assistance" }
     ]
   },
   {
     id: "creative",
-    lv: "Radošais & Dizains",
-    en: "Creative & Design",
-    subcategories: [
-      {
-        id: "creative_visual",
-        lv: "Grafika un foto",
-        en: "Graphics & Photo",
-        skills: [
-          { id: "cr_graphic", lv: "Grafiskais dizains / Logo", en: "Graphic Design / Logos" },
-          { id: "cr_photo", lv: "Fotografēšana", en: "Photography" },
-          { id: "cr_video", lv: "Video filmēšana un montāža", en: "Videography & Editing" },
-          { id: "cr_draw", lv: "Zīmēšana un ilustrācijas", en: "Drawing & Illustration" }
-        ]
-      },
-      {
-        id: "creative_social",
-        lv: "Sociālie tīkli",
-        en: "Social Media",
-        skills: [
-          { id: "cr_smm", lv: "Sociālo tīklu saturs (SMM)", en: "Social Media Content (SMM)" },
-          { id: "cr_pres", lv: "Prezentāciju dizains", en: "Presentation Design" }
-        ]
-      }
+    lv: "Radošie",
+    en: "Creative",
+    topics: [
+      { id: "photo_video", lv: "Foto un video filmēšana / montāža", en: "Photo & Video / Editing" },
+      { id: "design", lv: "Grafiskais dizains un ilustrācijas", en: "Graphic Design & Illustration" },
+      { id: "music", lv: "Mūzika, DJ un apskaņošana", en: "Music, DJ & Sound" },
+      { id: "smm", lv: "Sociālo tīklu saturs", en: "Social Media Content" }
+    ]
+  },
+  {
+    id: "beauty",
+    lv: "Skaistumkopšana",
+    en: "Beauty",
+    topics: [
+      { id: "makeup", lv: "Grims un frizūras", en: "Makeup & Hair" },
+      { id: "nails", lv: "Manikīrs un nagu kopšana", en: "Manicure & Nails" },
+      { id: "style", lv: "Stila konsultācijas", en: "Styling Consultations" }
     ]
   },
   {
     id: "sports",
     lv: "Sports",
     en: "Sports",
-    subcategories: [
-      {
-        id: "sports_team",
-        lv: "Komandu un individuālie sporta veidi",
-        en: "Team & Individual Sports",
-        skills: [
-          { id: "sp_basket", lv: "Basketbola treniņi", en: "Basketball Coaching" },
-          { id: "sp_volley", lv: "Volejbola treniņi", en: "Volleyball Coaching" },
-          { id: "sp_fitness", lv: "Fitnesa un spēka treniņi", en: "Fitness & Strength Training" },
-          { id: "sp_run", lv: "Skriešanas treniņi", en: "Running Coaching" },
-          { id: "sp_chess", lv: "Šaha apmācība", en: "Chess Coaching" }
-        ]
-      }
+    topics: [
+      { id: "fitness", lv: "Fitnesa un spēka treniņi", en: "Fitness & Strength" },
+      { id: "running", lv: "Skriešanas un izturības treniņi", en: "Running & Endurance" },
+      { id: "team_sports", lv: "Basketbols, volejbols, futbols", en: "Basketball, Volleyball, Football" },
+      { id: "chess", lv: "Šahs un prāta spēles", en: "Chess & Mind Sports" }
     ]
   },
   {
-    id: "practical",
-    lv: "Remonts & Praktiskie darbi",
-    en: "Repair & Practical Work",
-    subcategories: [
-      {
-        id: "prac_home",
-        lv: "Māja un tehnika",
-        en: "Home & Mechanics",
-        skills: [
-          { id: "pr_bike", lv: "Velosipēdu remonts", en: "Bicycle Repair" },
-          { id: "pr_wood", lv: "Galdniecība un kokapstrāde", en: "Woodworking" },
-          { id: "pr_auto", lv: "Auto apkope un diagnostika", en: "Car Maintenance" },
-          { id: "pr_garden", lv: "Dārza un pagalma darbi", en: "Gardening & Yard Work" }
-        ]
-      }
-    ]
-  },
-  {
-    id: "music",
-    lv: "Mūzika & Pasākumi",
-    en: "Music & Events",
-    subcategories: [
-      {
-        id: "music_play",
-        lv: "Mūzika un skaņa",
-        en: "Music & Audio",
-        skills: [
-          { id: "mu_guitar", lv: "Ģitāras spēle / apmācība", en: "Guitar Playing / Lessons" },
-          { id: "mu_piano", lv: "Klavierspēle / apmācība", en: "Piano Playing / Lessons" },
-          { id: "mu_dj", lv: "DJ un pasākumu apskaņošana", en: "DJ & Event Sound" },
-          { id: "mu_host", lv: "Pasākumu vadīšana", en: "Event Hosting / MC" }
-        ]
-      }
+    id: "tech",
+    lv: "Tehnoloģijas",
+    en: "Technology",
+    topics: [
+      { id: "web", lv: "Mājaslapu izstrāde un programmēšana", en: "Web Development & Coding" },
+      { id: "pc", lv: "Datoru salikšana un remonts", en: "PC Building & Repair" },
+      { id: "3d", lv: "3D modelēšana un 3D druka", en: "3D Modeling & Printing" },
+      { id: "ai", lv: "MI (AI) rīki un automatizācija", en: "AI Tools & Automation" }
     ]
   }
 ];
-
-// Palīgkarte ātrai prasmju tulkošanai un kategorijas noteikšanai
-const SKILL_LOOKUP = {};
-SKILL_TREE.forEach((cat) => {
-  cat.subcategories.forEach((sub) => {
-    sub.skills.forEach((sk) => {
-      SKILL_LOOKUP[sk.id] = { lv: sk.lv, en: sk.en, categoryId: cat.id };
-    });
-  });
-});
 
 // =====================================================================
 // 4. STĀVOKLIS UN PALĪGFUNKCIJAS
@@ -292,10 +277,10 @@ SKILL_TREE.forEach((cat) => {
 let currentLang = localStorage.getItem("ovg_lang") || "lv";
 let approvedEntries = [];
 let adminEntries = [];
-let activeCategoryFilter = "all";
+let activeCategoryFilter = "all"; // "all" | "gift" | category.id
 let adminStatusFilter = "pending";
-let selectedSkills = []; // Masīvs ar prasmju ID vai "custom:Teksts"
-let modalNavState = { level: 0, catId: null, subId: null };
+let selectedImageDataUrl = "";
+let isEditingProfile = false;
 
 function t(key) {
   return (I18N[currentLang] && I18N[currentLang][key]) || key;
@@ -310,37 +295,84 @@ function escapeHtml(str) {
     .replace(/'/g, "&#39;");
 }
 
-function formatSkillLabel(skillToken) {
-  if (skillToken.startsWith("custom:")) {
-    return skillToken.slice(7);
+function generateUUID() {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
   }
-  const found = SKILL_LOOKUP[skillToken];
-  return found ? found[currentLang] : skillToken;
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
+    const r = (Math.random() * 16) | 0;
+    const v = c === "x" ? r : (r & 0x3) | 0x8;
+    return v.toString(16);
+  });
 }
 
 function getCategoryLabel(catId) {
-  if (catId === "custom") return t("customCategory");
-  const cat = SKILL_TREE.find((c) => c.id === catId);
-  return cat ? cat[currentLang] : catId;
+  if (catId === "gift") return t("giftFilter");
+  const found = CATEGORIES.find((c) => c.id === catId);
+  return found ? found[currentLang] : catId;
 }
 
-function detectContactType(value) {
-  const clean = value.trim();
-  if (!clean) return null;
-  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean)) return "email";
-  const digits = clean.replace(/[\s\-()]/g, "");
-  if (/^\+?\d{7,15}$/.test(digits)) return "phone";
-  return null;
-}
-
-function renderContactLink(contact) {
-  const clean = String(contact || "").trim();
-  const safeText = escapeHtml(clean);
-  if (clean.includes("@")) {
-    return `<a href="mailto:${encodeURIComponent(clean)}" class="contact-link">✉ ${safeText}</a>`;
+function getTopicLabel(catId, topicVal) {
+  if (!topicVal) return "";
+  if (topicVal.startsWith("custom:")) return topicVal.slice(7);
+  const cat = CATEGORIES.find((c) => c.id === catId);
+  if (cat) {
+    const topic = cat.topics.find((tp) => tp.id === topicVal);
+    if (topic) return topic[currentLang];
   }
-  const telHref = clean.replace(/[^\d+]/g, "");
-  return `<a href="tel:${escapeHtml(telHref)}" class="contact-link">☎ ${safeText}</a>`;
+  return topicVal;
+}
+
+function getProfileTypeLabel(type) {
+  if (type === "student") return t("profileStudent");
+  if (type === "alumni") return t("profileAlumni");
+  return "";
+}
+
+function getAdTypeLabel(type) {
+  return type === "collab" ? t("adTypeCollab") : t("adTypeOffer");
+}
+
+function renderContactsHtml(email, phone) {
+  const parts = [];
+  if (phone && phone.trim()) {
+    const cleanPhone = phone.trim();
+    const telHref = cleanPhone.replace(/[^\d+]/g, "");
+    parts.push(`<a href="tel:${escapeHtml(telHref)}" class="contact-link">☎ ${escapeHtml(cleanPhone)}</a>`);
+  }
+  if (email && email.trim()) {
+    const cleanEmail = email.trim();
+    parts.push(`<a href="mailto:${encodeURIComponent(cleanEmail)}" class="contact-link">✉ ${escapeHtml(cleanEmail)}</a>`);
+  }
+  return parts.join("");
+}
+
+function getSavedProfile() {
+  try {
+    const raw = localStorage.getItem("ovg_saved_profile");
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveLocalProfile(profileObj) {
+  localStorage.setItem("ovg_saved_profile", JSON.stringify(profileObj));
+}
+
+function getLocalSubmissions() {
+  try {
+    const raw = localStorage.getItem("ovg_my_submissions");
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
+
+function addLocalSubmission(item) {
+  const list = getLocalSubmissions();
+  list.unshift(item);
+  localStorage.setItem("ovg_my_submissions", JSON.stringify(list.slice(0, 30)));
 }
 
 function applyTranslations() {
@@ -357,13 +389,12 @@ function applyTranslations() {
   });
 
   if (document.body.dataset.page === "public") {
-    renderPublicTable();
-    renderSelectedSkillChips();
+    populateCategorySelect(true);
+    renderPublicListings();
     renderProfileView();
     updateActiveFilterBar();
-    updateContactHint();
   } else if (document.body.dataset.page === "admin") {
-    renderAdminTable();
+    renderAdminListings();
   }
 }
 
@@ -397,18 +428,18 @@ function initPublicPage() {
     });
   });
 
-  // Valodas pārslēdzējs
+  // Valoda
   document.getElementById("btn-lang-toggle").addEventListener("click", toggleLanguage);
 
   // Dzīvā meklēšana
-  document.getElementById("home-search").addEventListener("input", renderPublicTable);
+  document.getElementById("home-search").addEventListener("input", renderPublicListings);
 
-  // Filtra modālais logs
+  // Filtrēšana
   document.getElementById("btn-open-filter").addEventListener("click", openFilterModal);
   document.getElementById("btn-clear-filter").addEventListener("click", () => {
     activeCategoryFilter = "all";
     updateActiveFilterBar();
-    renderPublicTable();
+    renderPublicListings();
   });
 
   // Modālo logu aizvēršana
@@ -423,34 +454,24 @@ function initPublicPage() {
     });
   });
 
-  // Prasmju daudzlīmeņu modālais logs
-  document.getElementById("btn-open-skills-modal").addEventListener("click", openSkillsModal);
-  document.getElementById("btn-skills-back").addEventListener("click", handleSkillsModalBack);
-  document.getElementById("btn-done-skills").addEventListener("click", () => {
-    document.getElementById("skills-modal").classList.add("hidden");
+  // Nozares un tēmas izvēlnes
+  document.getElementById("input-category").addEventListener("change", () => {
+    populateTopicSelect(false);
   });
-  document.getElementById("btn-toggle-custom-skill").addEventListener("click", () => {
-    const row = document.getElementById("custom-skill-input-row");
-    row.classList.toggle("hidden");
-    if (!row.classList.contains("hidden")) {
-      document.getElementById("input-custom-skill").focus();
-    }
-  });
-  document.getElementById("btn-save-custom-skill").addEventListener("click", addCustomSkill);
-  document.getElementById("input-custom-skill").addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      addCustomSkill();
-    }
+  document.getElementById("input-topic").addEventListener("change", () => {
+    const val = document.getElementById("input-topic").value;
+    document.getElementById("custom-topic-wrap").classList.toggle("hidden", val !== "__custom__");
   });
 
-  // Kontaktu automātiskā atpazīšana
-  document.getElementById("input-contact").addEventListener("input", updateContactHint);
+  // Attēla augšupielāde un saspiešana
+  document.getElementById("input-image").addEventListener("change", handleImageSelect);
+  document.getElementById("btn-remove-image").addEventListener("click", clearSelectedImage);
 
-  // Formas iesniegšana
-  document.getElementById("create-skill-form").addEventListener("submit", handleFormSubmit);
+  // Sludinājuma nosūtīšana
+  document.getElementById("create-ad-form").addEventListener("submit", handleAdSubmit);
 
   applyTranslations();
+  prefillFormFromProfile();
   loadApprovedEntries();
 }
 
@@ -464,109 +485,247 @@ function switchView(targetId) {
   });
 
   window.scrollTo({ top: 0, behavior: "smooth" });
-  if (targetId === "view-profile") {
+  if (targetId === "view-create") {
+    prefillFormFromProfile();
+  } else if (targetId === "view-profile") {
     renderProfileView();
   }
 }
 
+function populateCategorySelect(preserveSelection) {
+  const select = document.getElementById("input-category");
+  if (!select) return;
+  const prev = preserveSelection ? select.value : "";
+
+  select.innerHTML = `<option value="">${escapeHtml(t("chooseCategory"))}</option>` +
+    CATEGORIES.map((c) => `<option value="${c.id}">${escapeHtml(c[currentLang])}</option>`).join("");
+
+  if (prev) select.value = prev;
+  populateTopicSelect(preserveSelection);
+}
+
+function populateTopicSelect(preserveSelection) {
+  const catId = document.getElementById("input-category").value;
+  const topicSelect = document.getElementById("input-topic");
+  const customWrap = document.getElementById("custom-topic-wrap");
+  if (!topicSelect) return;
+
+  const prev = preserveSelection ? topicSelect.value : "";
+
+  if (!catId) {
+    topicSelect.disabled = true;
+    topicSelect.innerHTML = `<option value="">${escapeHtml(t("chooseCategoryFirst"))}</option>`;
+    customWrap.classList.add("hidden");
+    return;
+  }
+
+  const cat = CATEGORIES.find((c) => c.id === catId);
+  topicSelect.disabled = false;
+  topicSelect.innerHTML =
+    `<option value="">${escapeHtml(t("noTopic"))}</option>` +
+    (cat ? cat.topics.map((tp) => `<option value="${tp.id}">${escapeHtml(tp[currentLang])}</option>`).join("") : "") +
+    `<option value="__custom__">${escapeHtml(t("customTopicOption"))}</option>`;
+
+  if (prev) topicSelect.value = prev;
+  customWrap.classList.toggle("hidden", topicSelect.value !== "__custom__");
+}
+
+function prefillFormFromProfile() {
+  const profile = getSavedProfile();
+  if (!profile) return;
+
+  const pType = document.getElementById("input-profile-type");
+  const aName = document.getElementById("input-author-name");
+  const email = document.getElementById("input-email");
+  const phone = document.getElementById("input-phone");
+
+  if (pType && !pType.value && profile.profile_type) pType.value = profile.profile_type;
+  if (aName && !aName.value && profile.author_name) aName.value = profile.author_name;
+  if (email && !email.value && profile.email) email.value = profile.email;
+  if (phone && !phone.value && profile.phone) phone.value = profile.phone;
+}
+
+function handleImageSelect(e) {
+  const file = e.target.files && e.target.files[0];
+  const feedback = document.getElementById("form-feedback");
+  if (!file) {
+    clearSelectedImage();
+    return;
+  }
+
+  const validTypes = ["image/jpeg", "image/png", "image/webp"];
+  if (!validTypes.includes(file.type)) {
+    feedback.textContent = t("errImageType");
+    feedback.classList.add("error");
+    feedback.classList.remove("hidden");
+    clearSelectedImage();
+    return;
+  }
+
+  if (file.size > 10 * 1024 * 1024) {
+    feedback.textContent = t("errImageSize");
+    feedback.classList.add("error");
+    feedback.classList.remove("hidden");
+    clearSelectedImage();
+    return;
+  }
+
+  feedback.classList.add("hidden");
+
+  // Automātiski samazinām un saspiežam attēlu ātrai saglabāšanai datubāzē
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    const img = new Image();
+    img.onload = () => {
+      const maxDim = 900;
+      let { width, height } = img;
+      if (width > maxDim || height > maxDim) {
+        if (width > height) {
+          height = Math.round((height * maxDim) / width);
+          width = maxDim;
+        } else {
+          width = Math.round((width * maxDim) / height);
+          height = maxDim;
+        }
+      }
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, width, height);
+      selectedImageDataUrl = canvas.toDataURL("image/jpeg", 0.78);
+
+      document.getElementById("image-preview-img").src = selectedImageDataUrl;
+      document.getElementById("image-preview-wrap").classList.remove("hidden");
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearSelectedImage() {
+  selectedImageDataUrl = "";
+  const input = document.getElementById("input-image");
+  if (input) input.value = "";
+  const wrap = document.getElementById("image-preview-wrap");
+  if (wrap) wrap.classList.add("hidden");
+}
+
 async function loadApprovedEntries() {
-  const tbody = document.getElementById("public-table-body");
-  tbody.innerHTML = `<tr><td colspan="3" class="table-state">${escapeHtml(t("loading"))}</td></tr>`;
+  const container = document.getElementById("public-listings-container");
+  container.innerHTML = `<div class="glass-card empty-state">${escapeHtml(t("loading"))}</div>`;
 
   const { data, error } = await sb
     .from("ovg_skills")
-    .select("id, first_name, last_name, contact, skills, categories, status, created_at")
+    .select("*")
     .eq("status", "approved")
     .order("created_at", { ascending: false });
 
   if (error) {
-    tbody.innerHTML = `<tr><td colspan="3" class="table-state">${escapeHtml(t("errSubmit"))}</td></tr>`;
+    container.innerHTML = `<div class="glass-card empty-state">${escapeHtml(t("errSubmit"))}: ${escapeHtml(error.message)}</div>`;
     return;
   }
 
   approvedEntries = data || [];
-  renderPublicTable();
+  renderPublicListings();
   renderProfileView();
 }
 
-function renderPublicTable() {
-  const tbody = document.getElementById("public-table-body");
-  if (!tbody) return;
+function renderAdCardHtml(row, extraFooterHtml = "") {
+  const typeClass = row.ad_type === "collab" ? "pill-collab" : "pill-offer";
+  const topicText = getTopicLabel(row.category, row.topic);
+  const catLabel = getCategoryLabel(row.category);
+  const profileLabel = getProfileTypeLabel(row.profile_type);
+
+  return `
+    <article class="glass-card ad-card">
+      <div class="ad-top-row">
+        <div class="ad-badges">
+          <span class="pill ${typeClass}">${escapeHtml(getAdTypeLabel(row.ad_type))}</span>
+          <span class="pill">${escapeHtml(catLabel)}${topicText ? ` · ${escapeHtml(topicText)}` : ""}</span>
+          ${row.gift_suitable ? `<span class="pill pill-gift">🎁 ${escapeHtml(t("giftSuitableLabel"))}</span>` : ""}
+        </div>
+        ${row.price ? `<span class="pill pill-price">${escapeHtml(row.price)}</span>` : ""}
+      </div>
+
+      <h2 class="ad-title">${escapeHtml(row.title)}</h2>
+      ${row.description ? `<p class="ad-desc">${escapeHtml(row.description)}</p>` : ""}
+      ${row.image_url ? `<img src="${escapeHtml(row.image_url)}" alt="${escapeHtml(row.title)}" class="ad-image" loading="lazy" />` : ""}
+
+      <div class="ad-footer">
+        <div class="ad-author">
+          <span>${escapeHtml(row.author_name)}</span>
+          ${profileLabel ? `<span class="pill">${escapeHtml(profileLabel)}</span>` : ""}
+        </div>
+        <div class="ad-contacts">
+          ${renderContactsHtml(row.email, row.phone)}
+        </div>
+      </div>
+      ${extraFooterHtml}
+    </article>
+  `;
+}
+
+function renderPublicListings() {
+  const container = document.getElementById("public-listings-container");
+  if (!container) return;
 
   const query = (document.getElementById("home-search")?.value || "").trim().toLowerCase();
 
   const filtered = approvedEntries.filter((row) => {
-    if (activeCategoryFilter !== "all") {
-      const cats = Array.isArray(row.categories) ? row.categories : [];
-      if (!cats.includes(activeCategoryFilter)) return false;
+    if (activeCategoryFilter === "gift" && !row.gift_suitable) return false;
+    if (activeCategoryFilter !== "all" && activeCategoryFilter !== "gift" && row.category !== activeCategoryFilter) {
+      return false;
     }
 
     if (!query) return true;
 
-    const fullName = `${row.first_name} ${row.last_name}`.toLowerCase();
-    const skillText = (row.skills || [])
-      .map((sk) => {
-        if (sk.startsWith("custom:")) return sk.slice(7);
-        const item = SKILL_LOOKUP[sk];
-        return item ? `${item.lv} ${item.en}` : sk;
-      })
+    const searchable = [
+      row.title,
+      row.author_name,
+      row.description,
+      row.price,
+      getCategoryLabel(row.category),
+      getTopicLabel(row.category, row.topic),
+      getProfileTypeLabel(row.profile_type)
+    ]
       .join(" ")
       .toLowerCase();
 
-    return fullName.includes(query) || skillText.includes(query);
+    return searchable.includes(query);
   });
 
   if (filtered.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="3" class="table-state">${escapeHtml(t("noResults"))}</td></tr>`;
+    container.innerHTML = `<div class="glass-card empty-state">${escapeHtml(t("noResults"))}</div>`;
     return;
   }
 
-  tbody.innerHTML = filtered
-    .map((row) => {
-      const skillsHtml = (row.skills || [])
-        .map((sk) => `<span class="skill-tag">${escapeHtml(formatSkillLabel(sk))}</span>`)
-        .join("");
-
-      return `
-        <tr>
-          <td class="person-name">${escapeHtml(row.first_name)} ${escapeHtml(row.last_name)}</td>
-          <td><div class="skill-tags">${skillsHtml}</div></td>
-          <td>${renderContactLink(row.contact)}</td>
-        </tr>
-      `;
-    })
-    .join("");
+  container.innerHTML = filtered.map((row) => renderAdCardHtml(row)).join("");
 }
 
 function openFilterModal() {
   const list = document.getElementById("filter-categories-list");
-  const allBtn = `
-    <button type="button" class="modal-option ${activeCategoryFilter === "all" ? "selected" : ""}" data-cat="all">
-      <span>${escapeHtml(t("allCategories"))}</span>
-      <span>${activeCategoryFilter === "all" ? "✓" : ""}</span>
-    </button>
-  `;
 
-  const catBtns = SKILL_TREE.map((cat) => `
-    <button type="button" class="modal-option ${activeCategoryFilter === cat.id ? "selected" : ""}" data-cat="${cat.id}">
-      <span>${escapeHtml(cat[currentLang])}</span>
-      <span>${activeCategoryFilter === cat.id ? "✓" : ""}</span>
-    </button>
-  `).join("");
+  const options = [
+    { id: "all", label: t("allCategories") },
+    { id: "gift", label: t("giftFilter") },
+    ...CATEGORIES.map((c) => ({ id: c.id, label: c[currentLang] }))
+  ];
 
-  const customBtn = `
-    <button type="button" class="modal-option ${activeCategoryFilter === "custom" ? "selected" : ""}" data-cat="custom">
-      <span>${escapeHtml(t("customCategory"))}</span>
-      <span>${activeCategoryFilter === "custom" ? "✓" : ""}</span>
-    </button>
-  `;
+  list.innerHTML = options
+    .map((opt) => `
+      <button type="button" class="modal-option ${activeCategoryFilter === opt.id ? "selected" : ""}" data-cat="${opt.id}">
+        <span>${escapeHtml(opt.label)}</span>
+        <span>${activeCategoryFilter === opt.id ? "✓" : ""}</span>
+      </button>
+    `)
+    .join("");
 
-  list.innerHTML = allBtn + catBtns + customBtn;
   list.querySelectorAll(".modal-option").forEach((btn) => {
     btn.addEventListener("click", () => {
       activeCategoryFilter = btn.dataset.cat;
       updateActiveFilterBar();
-      renderPublicTable();
+      renderPublicListings();
       document.getElementById("filter-modal").classList.add("hidden");
     });
   });
@@ -590,203 +749,69 @@ function updateActiveFilterBar() {
   }
 }
 
-// =====================================================================
-// 6. DAUDZLĪMEŅU PRASMJU IZVĒLNE
-// =====================================================================
-function openSkillsModal() {
-  modalNavState = { level: 0, catId: null, subId: null };
-  document.getElementById("custom-skill-input-row").classList.add("hidden");
-  renderSkillsModalStep();
-  document.getElementById("skills-modal").classList.remove("hidden");
-}
-
-function handleSkillsModalBack() {
-  if (modalNavState.level === 2) {
-    modalNavState.level = 1;
-    modalNavState.subId = null;
-  } else if (modalNavState.level === 1) {
-    modalNavState.level = 0;
-    modalNavState.catId = null;
-  }
-  renderSkillsModalStep();
-}
-
-function renderSkillsModalStep() {
-  const body = document.getElementById("skills-modal-body");
-  const backBtn = document.getElementById("btn-skills-back");
-  const breadcrumb = document.getElementById("skills-breadcrumb");
-
-  backBtn.classList.toggle("hidden", modalNavState.level === 0);
-
-  if (modalNavState.level === 0) {
-    breadcrumb.textContent = "";
-    body.innerHTML = SKILL_TREE.map((cat) => `
-      <button type="button" class="modal-option" data-cat-id="${cat.id}">
-        <span>${escapeHtml(cat[currentLang])}</span>
-        <span>→</span>
-      </button>
-    `).join("");
-
-    body.querySelectorAll("[data-cat-id]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        modalNavState = { level: 1, catId: btn.dataset.catId, subId: null };
-        renderSkillsModalStep();
-      });
-    });
-    return;
-  }
-
-  const category = SKILL_TREE.find((c) => c.id === modalNavState.catId);
-  if (!category) return;
-
-  if (modalNavState.level === 1) {
-    breadcrumb.textContent = category[currentLang];
-    body.innerHTML = category.subcategories.map((sub) => `
-      <button type="button" class="modal-option" data-sub-id="${sub.id}">
-        <span>${escapeHtml(sub[currentLang])}</span>
-        <span>→</span>
-      </button>
-    `).join("");
-
-    body.querySelectorAll("[data-sub-id]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        modalNavState.level = 2;
-        modalNavState.subId = btn.dataset.subId;
-        renderSkillsModalStep();
-      });
-    });
-    return;
-  }
-
-  const sub = category.subcategories.find((s) => s.id === modalNavState.subId);
-  if (!sub) return;
-
-  breadcrumb.textContent = `${category[currentLang]} › ${sub[currentLang]}`;
-  body.innerHTML = sub.skills.map((sk) => {
-    const isSelected = selectedSkills.includes(sk.id);
-    return `
-      <button type="button" class="modal-option ${isSelected ? "selected" : ""}" data-skill-id="${sk.id}">
-        <span>${escapeHtml(sk[currentLang])}</span>
-        <span>${isSelected ? "✓" : "+"}</span>
-      </button>
-    `;
-  }).join("");
-
-  body.querySelectorAll("[data-skill-id]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const id = btn.dataset.skillId;
-      if (selectedSkills.includes(id)) {
-        selectedSkills = selectedSkills.filter((item) => item !== id);
-      } else {
-        selectedSkills.push(id);
-      }
-      renderSkillsModalStep();
-      renderSelectedSkillChips();
-    });
-  });
-}
-
-function addCustomSkill() {
-  const input = document.getElementById("input-custom-skill");
-  const raw = input.value.trim();
-  if (!raw) return;
-
-  const token = `custom:${raw}`;
-  if (!selectedSkills.includes(token)) {
-    selectedSkills.push(token);
-  }
-  input.value = "";
-  renderSelectedSkillChips();
-}
-
-function renderSelectedSkillChips() {
-  const container = document.getElementById("selected-skills-preview");
-  const countEl = document.getElementById("selected-skills-count");
-  if (!container || !countEl) return;
-
-  countEl.textContent = String(selectedSkills.length);
-  container.innerHTML = selectedSkills
-    .map((token) => `
-      <span class="skill-chip">
-        ${escapeHtml(formatSkillLabel(token))}
-        <button type="button" data-remove-skill="${escapeHtml(token)}" aria-label="Noņemt">✕</button>
-      </span>
-    `)
-    .join("");
-
-  container.querySelectorAll("[data-remove-skill]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const token = btn.dataset.removeSkill;
-      selectedSkills = selectedSkills.filter((item) => item !== token);
-      renderSelectedSkillChips();
-    });
-  });
-}
-
-function updateContactHint() {
-  const input = document.getElementById("input-contact");
-  const hint = document.getElementById("contact-type-hint");
-  if (!input || !hint) return;
-
-  const type = detectContactType(input.value);
-  if (type === "phone") hint.textContent = t("detectedPhone");
-  else if (type === "email") hint.textContent = t("detectedEmail");
-  else hint.textContent = "";
-}
-
-async function handleFormSubmit(e) {
+async function handleAdSubmit(e) {
   e.preventDefault();
   const feedback = document.getElementById("form-feedback");
   feedback.classList.add("hidden");
   feedback.classList.remove("error");
 
-  // Spama aizsardzība (honeypot)
-  const hpVal = document.getElementById("hp-website").value;
-  if (hpVal) {
+  // Honeypot spama aizsardzība
+  if (document.getElementById("hp-website").value) {
     feedback.textContent = t("successSubmit");
     feedback.classList.remove("hidden");
     e.target.reset();
     return;
   }
 
-  const firstName = document.getElementById("input-first-name").value.trim();
-  const lastName = document.getElementById("input-last-name").value.trim();
-  const contact = document.getElementById("input-contact").value.trim();
+  const adType = document.getElementById("input-ad-type").value;
+  const price = document.getElementById("input-price").value.trim();
+  const title = document.getElementById("input-title").value.trim();
+  const category = document.getElementById("input-category").value;
+  const rawTopic = document.getElementById("input-topic").value;
+  const customTopic = document.getElementById("input-custom-topic").value.trim();
+  const topic = rawTopic === "__custom__" ? (customTopic ? `custom:${customTopic}` : "") : rawTopic;
+  const profileType = document.getElementById("input-profile-type").value;
+  const authorName = document.getElementById("input-author-name").value.trim();
+  const email = document.getElementById("input-email").value.trim();
+  const phone = document.getElementById("input-phone").value.trim();
+  const description = document.getElementById("input-description").value.trim();
+  const giftSuitable = document.getElementById("input-gift-suitable").checked;
 
-  if (!firstName || !lastName || !contact || selectedSkills.length === 0) {
-    feedback.textContent = t("errFillAll");
+  if (!title || !category || !profileType || !authorName) {
+    feedback.textContent = t("errRequiredFields");
     feedback.classList.add("error");
     feedback.classList.remove("hidden");
     return;
   }
 
-  if (!detectContactType(contact)) {
-    feedback.textContent = t("errInvalidContact");
+  if (!email && !phone) {
+    feedback.textContent = t("errNoContact");
     feedback.classList.add("error");
     feedback.classList.remove("hidden");
     return;
   }
 
-  const categoriesSet = new Set();
-  selectedSkills.forEach((sk) => {
-    if (sk.startsWith("custom:")) {
-      categoriesSet.add("custom");
-    } else if (SKILL_LOOKUP[sk]) {
-      categoriesSet.add(SKILL_LOOKUP[sk].categoryId);
-    }
-  });
-
-  const recordId = typeof crypto !== "undefined" && crypto.randomUUID
-    ? crypto.randomUUID()
-    : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    feedback.textContent = t("errInvalidEmail");
+    feedback.classList.add("error");
+    feedback.classList.remove("hidden");
+    return;
+  }
 
   const payload = {
-    id: recordId,
-    first_name: firstName,
-    last_name: lastName,
-    contact: contact,
-    skills: [...selectedSkills],
-    categories: Array.from(categoriesSet),
+    id: generateUUID(),
+    ad_type: adType,
+    price: price,
+    title: title,
+    category: category,
+    topic: topic,
+    profile_type: profileType,
+    author_name: authorName,
+    email: email,
+    phone: phone,
+    description: description,
+    gift_suitable: giftSuitable,
+    image_url: selectedImageDataUrl || "",
     status: "pending"
   };
 
@@ -800,108 +825,208 @@ async function handleFormSubmit(e) {
   submitBtn.textContent = t("submitBtn");
 
   if (error) {
-    feedback.textContent = t("errSubmit");
+    feedback.textContent = `${t("errSubmit")}: ${error.message}`;
     feedback.classList.add("error");
     feedback.classList.remove("hidden");
     return;
   }
 
-  // Saglabājam lietotāja profilu localStorage
-  localStorage.setItem("ovg_user_profile", JSON.stringify(payload));
+  // Automātiski saglabājam profilu šajā ierīcē, ja tāda vēl nebija
+  const existingProfile = getSavedProfile();
+  saveLocalProfile({
+    profile_type: profileType,
+    author_name: authorName,
+    email: email || (existingProfile ? existingProfile.email : ""),
+    phone: phone || (existingProfile ? existingProfile.phone : ""),
+    bio: existingProfile ? existingProfile.bio : ""
+  });
+
+  // Saglabājam arī pašu sludinājumu lokālajā sarakstā statusa sekošanai
+  addLocalSubmission(payload);
 
   e.target.reset();
-  selectedSkills = [];
-  renderSelectedSkillChips();
-  updateContactHint();
+  clearSelectedImage();
+  populateCategorySelect(false);
+  prefillFormFromProfile();
 
   feedback.textContent = t("successSubmit");
   feedback.classList.remove("hidden");
 }
 
 // =====================================================================
-// 7. PROFILA SKATS (localStorage + reālā statusa pārbaude)
+// 6. PROFILS (Izveide, labošana un automātiska saglabāšana ierīcē)
 // =====================================================================
 function renderProfileView() {
   const container = document.getElementById("profile-content");
   const avatar = document.getElementById("profile-avatar");
+  const subSection = document.getElementById("my-submissions-section");
+  const subList = document.getElementById("my-submissions-list");
   if (!container || !avatar) return;
 
-  const savedRaw = localStorage.getItem("ovg_user_profile");
-  if (!savedRaw) {
+  const profile = getSavedProfile();
+
+  if (!profile && !isEditingProfile) {
     avatar.textContent = "OV";
     container.innerHTML = `
-      <p class="section-subtitle">${escapeHtml(t("profileEmpty"))}</p>
-      <button type="button" id="btn-profile-go-create" class="glass-btn primary-btn">${escapeHtml(t("profileGoCreate"))}</button>
+      <p class="profile-value" style="margin-bottom: 6px;">${escapeHtml(t("profileEmptyTitle"))}</p>
+      <p class="section-subtitle">${escapeHtml(t("profileEmptyDesc"))}</p>
+      <button type="button" id="btn-start-create-profile" class="glass-btn primary-btn full-width">
+        ${escapeHtml(t("createProfileBtn"))}
+      </button>
     `;
-    document.getElementById("btn-profile-go-create").addEventListener("click", () => {
-      switchView("view-create");
+    document.getElementById("btn-start-create-profile").addEventListener("click", () => {
+      isEditingProfile = true;
+      renderProfileView();
     });
-    return;
+  } else if (isEditingProfile) {
+    const p = profile || { profile_type: "", author_name: "", email: "", phone: "", bio: "" };
+    avatar.textContent = p.author_name ? p.author_name.slice(0, 2).toUpperCase() : "OV";
+
+    container.innerHTML = `
+      <form id="local-profile-form">
+        <div class="form-group">
+          <label for="prof-type">${escapeHtml(t("profileTypeLabel"))}</label>
+          <select id="prof-type" class="glass-input glass-select" required>
+            <option value="">${escapeHtml(t("chooseProfileType"))}</option>
+            <option value="student" ${p.profile_type === "student" ? "selected" : ""}>${escapeHtml(t("profileStudent"))}</option>
+            <option value="alumni" ${p.profile_type === "alumni" ? "selected" : ""}>${escapeHtml(t("profileAlumni"))}</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="prof-name">${escapeHtml(t("authorNameLabel"))}</label>
+          <input type="text" id="prof-name" class="glass-input" required maxlength="80" value="${escapeHtml(p.author_name)}" placeholder="${escapeHtml(t("authorNamePh"))}" />
+        </div>
+
+        <div class="form-group">
+          <label for="prof-email">${escapeHtml(t("emailLabel"))}</label>
+          <input type="email" id="prof-email" class="glass-input" maxlength="100" value="${escapeHtml(p.email)}" placeholder="${escapeHtml(t("emailPh"))}" />
+        </div>
+
+        <div class="form-group">
+          <label for="prof-phone">${escapeHtml(t("phoneLabel"))}</label>
+          <input type="tel" id="prof-phone" class="glass-input" maxlength="30" value="${escapeHtml(p.phone)}" placeholder="+371" />
+        </div>
+
+        <div class="form-group">
+          <label for="prof-bio">${escapeHtml(t("profileBioLabel"))}</label>
+          <textarea id="prof-bio" class="glass-input glass-textarea" rows="3" maxlength="300" placeholder="${escapeHtml(t("profileBioPh"))}">${escapeHtml(p.bio || "")}</textarea>
+        </div>
+
+        <div class="profile-actions">
+          <button type="submit" class="glass-btn primary-btn">${escapeHtml(t("saveProfileBtn"))}</button>
+          <button type="button" id="btn-cancel-profile" class="glass-btn">${escapeHtml(t("cancelBtn"))}</button>
+        </div>
+      </form>
+    `;
+
+    document.getElementById("btn-cancel-profile").addEventListener("click", () => {
+      isEditingProfile = false;
+      renderProfileView();
+    });
+
+    document.getElementById("local-profile-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const updated = {
+        profile_type: document.getElementById("prof-type").value,
+        author_name: document.getElementById("prof-name").value.trim(),
+        email: document.getElementById("prof-email").value.trim(),
+        phone: document.getElementById("prof-phone").value.trim(),
+        bio: document.getElementById("prof-bio").value.trim()
+      };
+      if (!updated.profile_type || !updated.author_name) return;
+
+      saveLocalProfile(updated);
+      isEditingProfile = false;
+      prefillFormFromProfile();
+      renderProfileView();
+    });
+  } else {
+    const initials = profile.author_name
+      .split(/\s+/)
+      .map((w) => w[0])
+      .join("")
+      .slice(0, 2)
+      .toUpperCase();
+    avatar.textContent = initials || "OV";
+
+    container.innerHTML = `
+      <div class="profile-row">
+        <div class="profile-label">${escapeHtml(t("authorNameLabel"))}</div>
+        <div class="profile-value">${escapeHtml(profile.author_name)} <span class="pill" style="margin-left: 6px;">${escapeHtml(getProfileTypeLabel(profile.profile_type))}</span></div>
+      </div>
+      ${profile.email ? `
+        <div class="profile-row">
+          <div class="profile-label">${escapeHtml(t("emailLabel"))}</div>
+          <div class="profile-value">${escapeHtml(profile.email)}</div>
+        </div>` : ""}
+      ${profile.phone ? `
+        <div class="profile-row">
+          <div class="profile-label">${escapeHtml(t("phoneLabel"))}</div>
+          <div class="profile-value">${escapeHtml(profile.phone)}</div>
+        </div>` : ""}
+      ${profile.bio ? `
+        <div class="profile-row">
+          <div class="profile-label">${escapeHtml(t("profileBioLabel"))}</div>
+          <div class="ad-desc">${escapeHtml(profile.bio)}</div>
+        </div>` : ""}
+
+      <div class="profile-actions">
+        <button type="button" id="btn-edit-profile" class="glass-btn primary-btn small-btn">${escapeHtml(t("editProfileBtn"))}</button>
+        <button type="button" id="btn-delete-profile" class="glass-btn danger-btn small-btn">${escapeHtml(t("deleteProfileBtn"))}</button>
+      </div>
+    `;
+
+    document.getElementById("btn-edit-profile").addEventListener("click", () => {
+      isEditingProfile = true;
+      renderProfileView();
+    });
+
+    document.getElementById("btn-delete-profile").addEventListener("click", () => {
+      if (!window.confirm(t("confirmDeleteProfile"))) return;
+      localStorage.removeItem("ovg_saved_profile");
+      isEditingProfile = false;
+      renderProfileView();
+    });
   }
 
-  let profile;
-  try {
-    profile = JSON.parse(savedRaw);
-  } catch {
-    localStorage.removeItem("ovg_user_profile");
-    renderProfileView();
-    return;
+  // Rādām arī šajā ierīcē iesūtītos sludinājumus ar reālo statusu
+  const submissions = getLocalSubmissions();
+  if (submissions.length === 0) {
+    subSection.classList.add("hidden");
+  } else {
+    subSection.classList.remove("hidden");
+    subList.innerHTML = submissions
+      .map((item) => {
+        const isLive = approvedEntries.some((live) => live.id === item.id);
+        const statusHtml = `
+          <div style="margin-top: 4px;">
+            <span class="status-pill ${isLive ? "approved" : "pending"}">
+              ${isLive ? `✓ ${escapeHtml(t("statusApproved"))}` : `⏳ ${escapeHtml(t("statusPending"))}`}
+            </span>
+          </div>
+        `;
+        return renderAdCardHtml(item, statusHtml);
+      })
+      .join("");
   }
-
-  const initials = `${(profile.first_name || "O")[0]}${(profile.last_name || "V")[0]}`.toUpperCase();
-  avatar.textContent = initials;
-
-  const isApproved = approvedEntries.some((entry) => entry.id === profile.id);
-  const statusClass = isApproved ? "approved" : "pending";
-  const statusText = isApproved ? t("statusApproved") : t("statusPending");
-
-  const skillsHtml = (profile.skills || [])
-    .map((sk) => `<span class="skill-tag">${escapeHtml(formatSkillLabel(sk))}</span>`)
-    .join("");
-
-  container.innerHTML = `
-    <div class="profile-row">
-      <div class="profile-label">${escapeHtml(t("colName"))}</div>
-      <div class="profile-value">${escapeHtml(profile.first_name)} ${escapeHtml(profile.last_name)}</div>
-    </div>
-    <div class="profile-row">
-      <div class="profile-label">${escapeHtml(t("colContacts"))}</div>
-      <div class="profile-value">${renderContactLink(profile.contact)}</div>
-    </div>
-    <div class="profile-row">
-      <div class="profile-label">${escapeHtml(t("colSkills"))}</div>
-      <div class="skill-tags" style="margin-top: 6px;">${skillsHtml}</div>
-    </div>
-    <div class="profile-row">
-      <div class="profile-label">${escapeHtml(t("statusLabel"))}</div>
-      <span class="status-pill ${statusClass}">${escapeHtml(statusText)}</span>
-    </div>
-    <div class="profile-actions">
-      <button type="button" id="btn-clear-local-profile" class="glass-btn small-btn danger-btn">${escapeHtml(t("profileClear"))}</button>
-    </div>
-  `;
-
-  document.getElementById("btn-clear-local-profile").addEventListener("click", () => {
-    localStorage.removeItem("ovg_user_profile");
-    renderProfileView();
-  });
 }
 
 // =====================================================================
-// 8. ADMINISTRATORA PANELIS (admin.html)
+// 7. ADMINISTRATORA PANELIS (admin.html)
 // =====================================================================
 async function initAdminPage() {
   document.getElementById("btn-lang-toggle").addEventListener("click", toggleLanguage);
   document.getElementById("admin-login-form").addEventListener("submit", handleAdminLogin);
   document.getElementById("btn-admin-logout").addEventListener("click", handleAdminLogout);
-  document.getElementById("admin-search").addEventListener("input", renderAdminTable);
+  document.getElementById("admin-search").addEventListener("input", renderAdminListings);
 
   document.querySelectorAll(".tab-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       adminStatusFilter = btn.dataset.statusFilter;
       document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
-      renderAdminTable();
+      renderAdminListings();
     });
   });
 
@@ -930,7 +1055,7 @@ async function handleAdminLogin(e) {
 
   const { error } = await sb.auth.signInWithPassword({ email, password });
   if (error) {
-    errBox.textContent = t("loginError");
+    errBox.textContent = `${t("loginError")} (${error.message})`;
     errBox.classList.remove("hidden");
     return;
   }
@@ -946,8 +1071,8 @@ async function handleAdminLogout() {
 }
 
 async function loadAdminEntries() {
-  const tbody = document.getElementById("admin-table-body");
-  tbody.innerHTML = `<tr><td colspan="4" class="table-state">${escapeHtml(t("loading"))}</td></tr>`;
+  const container = document.getElementById("admin-listings-container");
+  container.innerHTML = `<div class="glass-card empty-state">${escapeHtml(t("loading"))}</div>`;
 
   const { data, error } = await sb
     .from("ovg_skills")
@@ -955,13 +1080,13 @@ async function loadAdminEntries() {
     .order("created_at", { ascending: false });
 
   if (error) {
-    tbody.innerHTML = `<tr><td colspan="4" class="table-state">${escapeHtml(t("errSubmit"))}</td></tr>`;
+    container.innerHTML = `<div class="glass-card empty-state">${escapeHtml(t("errSubmit"))}: ${escapeHtml(error.message)}</div>`;
     return;
   }
 
   adminEntries = data || [];
   updateAdminCounts();
-  renderAdminTable();
+  renderAdminListings();
 }
 
 function updateAdminCounts() {
@@ -973,9 +1098,9 @@ function updateAdminCounts() {
   document.getElementById("count-all").textContent = String(adminEntries.length);
 }
 
-function renderAdminTable() {
-  const tbody = document.getElementById("admin-table-body");
-  if (!tbody) return;
+function renderAdminListings() {
+  const container = document.getElementById("admin-listings-container");
+  if (!container) return;
 
   const query = (document.getElementById("admin-search")?.value || "").trim().toLowerCase();
 
@@ -983,56 +1108,53 @@ function renderAdminTable() {
     if (adminStatusFilter !== "all" && row.status !== adminStatusFilter) return false;
     if (!query) return true;
 
-    const fullName = `${row.first_name} ${row.last_name}`.toLowerCase();
-    const skillText = (row.skills || [])
-      .map((sk) => formatSkillLabel(sk))
+    const searchable = [
+      row.title,
+      row.author_name,
+      row.email,
+      row.phone,
+      row.description,
+      getCategoryLabel(row.category),
+      getTopicLabel(row.category, row.topic)
+    ]
       .join(" ")
       .toLowerCase();
 
-    return fullName.includes(query) || skillText.includes(query) || (row.contact || "").toLowerCase().includes(query);
+    return searchable.includes(query);
   });
 
   if (filtered.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="4" class="table-state">${escapeHtml(t("noResults"))}</td></tr>`;
+    container.innerHTML = `<div class="glass-card empty-state">${escapeHtml(t("noResults"))}</div>`;
     return;
   }
 
-  tbody.innerHTML = filtered
+  container.innerHTML = filtered
     .map((row) => {
-      const skillsHtml = (row.skills || [])
-        .map((sk) => `<span class="skill-tag">${escapeHtml(formatSkillLabel(sk))}</span>`)
-        .join("");
-
       const approveBtn = row.status === "pending"
-        ? `<button type="button" class="btn-approve" data-approve-id="${row.id}" title="Apstiprināt">✓</button>`
+        ? `<button type="button" class="btn-approve" data-approve-id="${row.id}">✓ ${escapeHtml(t("approveBtn"))}</button>`
         : "";
 
-      return `
-        <tr>
-          <td class="person-name">
-            ${escapeHtml(row.first_name)} ${escapeHtml(row.last_name)}
-            <div style="margin-top: 4px;">
-              <span class="status-pill ${row.status}">${row.status === "approved" ? "✓" : "⏳"}</span>
-            </div>
-          </td>
-          <td><div class="skill-tags">${skillsHtml}</div></td>
-          <td>${renderContactLink(row.contact)}</td>
-          <td>
-            <div class="action-btns">
-              ${approveBtn}
-              <button type="button" class="btn-delete" data-delete-id="${row.id}" title="Dzēst">✕</button>
-            </div>
-          </td>
-        </tr>
+      const adminControls = `
+        <div class="ad-footer">
+          <span class="status-pill ${row.status}">
+            ${row.status === "approved" ? `✓ ${escapeHtml(t("statusApproved"))}` : `⏳ ${escapeHtml(t("statusPending"))}`}
+          </span>
+          <div class="action-btns">
+            ${approveBtn}
+            <button type="button" class="btn-delete" data-delete-id="${row.id}">✕ ${escapeHtml(t("deleteBtn"))}</button>
+          </div>
+        </div>
       `;
+
+      return renderAdCardHtml(row, adminControls);
     })
     .join("");
 
-  tbody.querySelectorAll("[data-approve-id]").forEach((btn) => {
+  container.querySelectorAll("[data-approve-id]").forEach((btn) => {
     btn.addEventListener("click", () => approveEntry(btn.dataset.approveId));
   });
 
-  tbody.querySelectorAll("[data-delete-id]").forEach((btn) => {
+  container.querySelectorAll("[data-delete-id]").forEach((btn) => {
     btn.addEventListener("click", () => deleteEntry(btn.dataset.deleteId));
   });
 }
@@ -1062,7 +1184,7 @@ async function deleteEntry(id) {
 }
 
 // =====================================================================
-// 9. LIETOTNES PALAIŠANA
+// 8. LIETOTNES PALAIŠANA
 // =====================================================================
 document.addEventListener("DOMContentLoaded", () => {
   if (document.body.dataset.page === "admin") {
