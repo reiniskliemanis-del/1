@@ -11,7 +11,11 @@ const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 // =====================================================================
 const I18N = {
   lv: {
-    filter: "Filtrēt",
+    headerTag: "Prasmju katalogs",
+    heroEyebrow: "OGRES VALSTS ĢIMNĀZIJA",
+    heroTitle: "Skolēnu un absolventu prasmju platforma",
+    heroDesc: "Atrodi palīdzību mācībās, radošajos projektos, sportā vai tehnoloģijās savā skolas kopienā.",
+    filter: "Nozares",
     filterTitle: "Filtrēt pēc nozares",
     allCategories: "Visas nozares",
     searchPlaceholder: "Meklēt pakalpojumu, vārdu vai nozari...",
@@ -93,7 +97,11 @@ const I18N = {
     confirmDeleteProfile: "Vai tiešām vēlies dzēst saglabāto profilu no šīs ierīces?"
   },
   en: {
-    filter: "Filter",
+    headerTag: "Skills Directory",
+    heroEyebrow: "OGRE STATE GYMNASIUM",
+    heroTitle: "Student & Alumni Skills Platform",
+    heroDesc: "Find help with studies, creative projects, sports, or technology within your school community.",
+    filter: "Industries",
     filterTitle: "Filter by industry",
     allCategories: "All industries",
     searchPlaceholder: "Search service, name, or industry...",
@@ -308,7 +316,6 @@ function generateUUID() {
 function formatPriceDisplay(rawPrice) {
   const clean = String(rawPrice || "").trim();
   if (!clean) return "";
-  // Ja ir skaitlis un vēl nav pievienots EUR vai € simbols, pieliekam " EUR"
   if (/\d/.test(clean) && !/(eur|€)/i.test(clean)) {
     return `${clean} EUR`;
   }
@@ -317,7 +324,6 @@ function formatPriceDisplay(rawPrice) {
 
 function buildPhoneHref(rawPhone) {
   let digits = String(rawPhone || "").replace(/[^\d+]/g, "");
-  // Ja nejauši ievadīts kā "371+26513164", pārvēršam par "+37126513164"
   if (/^\d+\+/.test(digits)) {
     digits = "+" + digits.replace(/\+/g, "");
   }
@@ -417,6 +423,7 @@ function applyTranslations() {
 
   if (document.body.dataset.page === "public") {
     populateCategorySelect(true);
+    renderQuickCategoryPills();
     renderPublicListings();
     renderProfileView();
     updateActiveFilterBar();
@@ -435,7 +442,6 @@ function toggleLanguage() {
 // 5. PUBLISKĀ LAPA (index.html)
 // =====================================================================
 async function initPublicPage() {
-  // Hide-on-scroll logo animācija
   const header = document.getElementById("main-header");
   let lastScrollY = window.scrollY;
   window.addEventListener("scroll", () => {
@@ -448,28 +454,31 @@ async function initPublicPage() {
     lastScrollY = currentY;
   }, { passive: true });
 
-  // Apakšējā navigācija
+  const brandLink = document.getElementById("brand-home-link");
+  if (brandLink) {
+    brandLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      switchView("view-home");
+    });
+  }
+
   document.querySelectorAll(".bottom-nav .nav-item").forEach((btn) => {
     btn.addEventListener("click", () => {
       switchView(btn.dataset.target);
     });
   });
 
-  // Valoda
   document.getElementById("btn-lang-toggle").addEventListener("click", toggleLanguage);
-
-  // Dzīvā meklēšana
   document.getElementById("home-search").addEventListener("input", renderPublicListings);
 
-  // Filtrēšana
   document.getElementById("btn-open-filter").addEventListener("click", openFilterModal);
   document.getElementById("btn-clear-filter").addEventListener("click", () => {
     activeCategoryFilter = "all";
     updateActiveFilterBar();
+    renderQuickCategoryPills();
     renderPublicListings();
   });
 
-  // Modālo logu aizvēršana
   document.querySelectorAll("[data-close-modal]").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.getElementById(btn.dataset.closeModal).classList.add("hidden");
@@ -481,7 +490,6 @@ async function initPublicPage() {
     });
   });
 
-  // Nozares un tēmas izvēlnes
   document.getElementById("input-category").addEventListener("change", () => {
     populateTopicSelect(false);
   });
@@ -490,14 +498,10 @@ async function initPublicPage() {
     document.getElementById("custom-topic-wrap").classList.toggle("hidden", val !== "__custom__");
   });
 
-  // Attēla augšupielāde
   document.getElementById("input-image").addEventListener("change", handleImageSelect);
   document.getElementById("btn-remove-image").addEventListener("click", clearSelectedImage);
-
-  // Sludinājuma nosūtīšana
   document.getElementById("create-ad-form").addEventListener("submit", handleAdSubmit);
 
-  // Administratora sesijas pārbaude galvenajā lapā
   const logoutBtn = document.getElementById("btn-public-admin-logout");
   if (logoutBtn) {
     logoutBtn.addEventListener("click", async () => {
@@ -518,6 +522,33 @@ async function initPublicPage() {
   applyTranslations();
   prefillFormFromProfile();
   loadApprovedEntries();
+}
+
+function renderQuickCategoryPills() {
+  const row = document.getElementById("quick-category-pills");
+  if (!row) return;
+
+  const items = [
+    { id: "all", label: t("allCategories") },
+    ...CATEGORIES.map((c) => ({ id: c.id, label: c[currentLang] }))
+  ];
+
+  row.innerHTML = items
+    .map((item) => `
+      <button type="button" class="quick-pill ${activeCategoryFilter === item.id ? "active" : ""}" data-quick-cat="${item.id}">
+        ${escapeHtml(item.label)}
+      </button>
+    `)
+    .join("");
+
+  row.querySelectorAll("[data-quick-cat]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeCategoryFilter = btn.dataset.quickCat;
+      updateActiveFilterBar();
+      renderQuickCategoryPills();
+      renderPublicListings();
+    });
+  });
 }
 
 function switchView(targetId) {
@@ -804,6 +835,7 @@ function openFilterModal() {
     btn.addEventListener("click", () => {
       activeCategoryFilter = btn.dataset.cat;
       updateActiveFilterBar();
+      renderQuickCategoryPills();
       renderPublicListings();
       document.getElementById("filter-modal").classList.add("hidden");
     });
@@ -834,7 +866,6 @@ async function handleAdSubmit(e) {
   feedback.classList.add("hidden");
   feedback.classList.remove("error");
 
-  // Honeypot spama aizsardzība
   if (document.getElementById("hp-website").value) {
     feedback.textContent = t("successSubmit");
     feedback.classList.remove("hidden");
