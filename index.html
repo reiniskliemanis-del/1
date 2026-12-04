@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>OVĢ Prasmju Katalogs</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body data-page="public">
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <!-- Augšējā josla ar OVĢ logo (pazūd ritinot uz leju) -->
+  <header id="main-header" class="app-header">
+    <div class="logo-wrap">
+      <img
+        src="logo.png"
+        alt="Ogres Valsts ģimnāzija"
+        class="logo-img"
+        onerror="this.style.display='none'; document.getElementById('svg-logo-fallback').style.display='flex';"
+      />
+      <div id="svg-logo-fallback" class="svg-logo" style="display: none;">
+        <svg viewBox="0 0 180 72" width="110" height="44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="OVĢ Logo">
+          <g stroke="#EFE5E0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="32" cy="36" r="22" />
+            <circle cx="32" cy="36" r="14" />
+            <circle cx="32" cy="36" r="6" />
+            <path d="M51 24 L69 58 L89 18" />
+            <path d="M58 18 L70 42 L82 18" />
+            <path d="M128 18 H108 C94 18 85 26 85 38 C85 50 94 58 108 58 C120 58 128 50 128 38 H110" />
+            <path d="M120 26 H108 C100 26 94 31 94 38 C94 45 100 50 108 50 C114 50 119 46 120 41" />
+            <line x1="108" y1="58" x2="108" y2="66" />
+          </g>
+        </svg>
+        <div class="svg-logo-text">
+          <span>OGRES</span>
+          <span>VALSTS</span>
+          <span>ĢIMNĀZIJA</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- 1. SKATS: SĀKUMLAPA -->
+    <section id="view-home" class="view active">
+      <div class="toolbar">
+        <button type="button" id="btn-open-filter" class="glass-btn" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+          </svg>
+          <span data-i18n="filter">Filtrēt</span>
+          <span id="filter-badge" class="badge-dot hidden"></span>
+        </button>
+
+        <div class="search-wrap glass-input-wrap">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="home-search"
+            class="search-input"
+            data-i18n-placeholder="searchPlaceholder"
+            placeholder="Meklēt..."
+            autocomplete="off"
+          />
+        </div>
+
+        <button type="button" id="btn-lang-toggle" class="glass-btn lang-btn" title="Mainīt valodu">
+          <span id="lang-label">LV</span>
+        </button>
+      </div>
+
+      <!-- Aktīvā filtra josla -->
+      <div id="active-filter-bar" class="active-filter-bar hidden">
+        <span id="active-filter-text"></span>
+        <button type="button" id="btn-clear-filter" class="chip-clear" aria-label="Notīrīt filtru">✕</button>
+      </div>
+
+      <!-- Apstiprināto cilvēku saraksts / tabula -->
+      <div class="glass-card table-card">
+        <div class="table-scroll">
+          <table class="skills-table">
+            <thead>
+              <tr>
+                <th data-i18n="colName">Vārds Uzvārds</th>
+                <th data-i18n="colSkills">Prasmes</th>
+                <th data-i18n="colContacts">Kontakti</th>
+              </tr>
+            </thead>
+            <tbody id="public-table-body">
+              <tr>
+                <td colspan="3" class="table-state" data-i18n="loading">Ielādē datus...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SKATS: PIEVIENOT JAUNU -->
+    <section id="view-create" class="view">
+      <div class="glass-card form-card">
+        <h1 class="section-title" data-i18n="createTitle">Pievienot savas prasmes</h1>
+        <p class="section-subtitle" data-i18n="createSubtitle">Aizpildi anketu, lai citi OVĢ skolēni un absolventi varētu tevi atrast.</p>
+
+        <form id="create-skill-form" novalidate>
+          <!-- Slēptais spama aizsardzības (honeypot) lauks -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="hp-website">Website</label>
+            <input type="text" id="hp-website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="form-group">
+            <label for="input-first-name" data-i18n="firstName">Vārds</label>
+            <input type="text" id="input-first-name" class="glass-input" required maxlength="60" data-i18n-placeholder="firstNamePh" placeholder="Piem., Jānis" />
+          </div>
+
+          <div class="form-group">
+            <label for="input-last-name" data-i18n="lastName">Uzvārds</label>
+            <input type="text" id="input-last-name" class="glass-input" required maxlength="60" data-i18n-placeholder="lastNamePh" placeholder="Piem., Bērziņš" />
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="input-contact" data-i18n="contactLabel">Kontakti (telefons vai e-pasts)</label>
+              <span id="contact-type-hint" class="contact-hint"></span>
+            </div>
+            <input type="text" id="input-contact" class="glass-input" required maxlength="100" data-i18n-placeholder="contactPh" placeholder="+371 20000000 vai vards@gmail.com" />
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="skillsLabel">Prasmes</label>
+            <button type="button" id="btn-open-skills-modal" class="glass-btn full-width select-skills-btn">
+              <span data-i18n="chooseSkills">Izvēlēties prasmes</span>
+              <span id="selected-skills-count" class="count-pill">0</span>
+            </button>
+            <div id="selected-skills-preview" class="chips-container"></div>
+          </div>
+
+          <button type="submit" id="btn-submit-form" class="glass-btn primary-btn full-width" data-i18n="submitBtn">
+            Iesniegt apstiprināšanai
+          </button>
+        </form>
+
+        <div id="form-feedback" class="feedback-banner hidden" role="status"></div>
+      </div>
+    </section>
+
+    <!-- 3. SKATS: PROFILS -->
+    <section id="view-profile" class="view">
+      <div class="glass-card profile-card">
+        <div class="profile-header">
+          <div class="avatar-circle" id="profile-avatar">OV</div>
+          <div>
+            <h1 class="section-title" data-i18n="profileTitle">Mans profils</h1>
+            <p class="section-subtitle" data-i18n="profileSubtitle">Tava iesūtītā informācija šajā ierīcē</p>
+          </div>
+        </div>
+
+        <div id="profile-content" class="profile-content"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODĀLAIS LOGS: FILTRĒŠANA PĒC KATEGORIJAS -->
+  <div id="filter-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="glass-card modal-box">
+      <div class="modal-header">
+        <h2 data-i18n="filterTitle">Filtrēt pēc kategorijas</h2>
+        <button type="button" class="icon-close" data-close-modal="filter-modal" aria-label="Aizvērt">✕</button>
+      </div>
+      <div id="filter-categories-list" class="modal-list"></div>
+    </div>
+  </div>
+
+  <!-- MODĀLAIS LOGS: DAUDZLĪMEŅU PRASMJU IZVĒLNE -->
+  <div id="skills-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="glass-card modal-box modal-tall">
+      <div class="modal-header">
+        <button type="button" id="btn-skills-back" class="glass-btn small-btn hidden">← <span data-i18n="back">Atpakaļ</span></button>
+        <h2 id="skills-modal-title" data-i18n="chooseSkills">Izvēlēties prasmes</h2>
+        <button type="button" class="icon-close" data-close-modal="skills-modal" aria-label="Aizvērt">✕</button>
+      </div>
+
+      <div id="skills-breadcrumb" class="breadcrumb"></div>
+      <div id="skills-modal-body" class="modal-list scrollable"></div>
+
+      <!-- Pašā apakšā "+" poga savas prasmes pievienošanai -->
+      <div class="custom-skill-box">
+        <div id="custom-skill-input-row" class="custom-skill-row hidden">
+          <input
+            type="text"
+            id="input-custom-skill"
+            class="glass-input"
+            maxlength="50"
+            data-i18n-placeholder="customSkillPh"
+            placeholder="Ieraksti savu prasmi..."
+          />
+          <button type="button" id="btn-save-custom-skill" class="glass-btn primary-btn small-btn" data-i18n="add">Pievienot</button>
+        </div>
+        <div class="modal-footer-actions">
+          <button type="button" id="btn-toggle-custom-skill" class="glass-btn small-btn">
+            + <span data-i18n="addCustomSkill">Pievienot savu prasmi</span>
+          </button>
+          <button type="button" id="btn-done-skills" class="glass-btn primary-btn small-btn" data-i18n="done">Gatavs</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APAKŠĒJĀ NAVIGĀCIJAS JOSLA -->
+  <nav class="bottom-nav" aria-label="Galvenā navigācija">
+    <button type="button" class="nav-item active" data-target="view-home" aria-label="Sākumlapa">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+      </svg>
+      <span data-i18n="navHome">Sākums</span>
+    </button>
+
+    <button type="button" class="nav-item nav-add" data-target="view-create" aria-label="Pievienot jaunu">
+      <span class="add-circle">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+      </span>
+      <span data-i18n="navCreate">Pievienot</span>
+    </button>
+
+    <button type="button" class="nav-item" data-target="view-profile" aria-label="Profils">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+        <circle cx="12" cy="7" r="4"></circle>
+      </svg>
+      <span data-i18n="navProfile">Profils</span>
+    </button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
