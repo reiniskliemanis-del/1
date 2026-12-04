@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>OVĢ Prasmju Katalogs</title>
+  <title>OVĢ Prasmju un Pakalpojumu Katalogs</title>
   <link rel="stylesheet" href="style.css" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -83,69 +83,162 @@
         <button type="button" id="btn-clear-filter" class="chip-clear" aria-label="Notīrīt filtru">✕</button>
       </div>
 
-      <!-- Apstiprināto cilvēku saraksts / tabula -->
-      <div class="glass-card table-card">
-        <div class="table-scroll">
-          <table class="skills-table">
-            <thead>
-              <tr>
-                <th data-i18n="colName">Vārds Uzvārds</th>
-                <th data-i18n="colSkills">Prasmes</th>
-                <th data-i18n="colContacts">Kontakti</th>
-              </tr>
-            </thead>
-            <tbody id="public-table-body">
-              <tr>
-                <td colspan="3" class="table-state" data-i18n="loading">Ielādē datus...</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+      <!-- Apstiprināto sludinājumu saraksts -->
+      <div id="public-listings-container" class="listings-grid">
+        <div class="glass-card empty-state" data-i18n="loading">Ielādē datus...</div>
       </div>
     </section>
 
-    <!-- 2. SKATS: PIEVIENOT JAUNU -->
+    <!-- 2. SKATS: PIEVIENOT SLUDINĀJUMU -->
     <section id="view-create" class="view">
       <div class="glass-card form-card">
-        <h1 class="section-title" data-i18n="createTitle">Pievienot savas prasmes</h1>
+        <h1 class="section-title" data-i18n="createTitle">Pievienot sludinājumu</h1>
         <p class="section-subtitle" data-i18n="createSubtitle">Aizpildi anketu, lai citi OVĢ skolēni un absolventi varētu tevi atrast.</p>
 
-        <form id="create-skill-form" novalidate>
+        <form id="create-ad-form" novalidate>
           <!-- Slēptais spama aizsardzības (honeypot) lauks -->
           <div class="hp-field" aria-hidden="true">
             <label for="hp-website">Website</label>
             <input type="text" id="hp-website" name="website" tabindex="-1" autocomplete="off" />
           </div>
 
-          <div class="form-group">
-            <label for="input-first-name" data-i18n="firstName">Vārds</label>
-            <input type="text" id="input-first-name" class="glass-input" required maxlength="60" data-i18n-placeholder="firstNamePh" placeholder="Piem., Jānis" />
-          </div>
-
-          <div class="form-group">
-            <label for="input-last-name" data-i18n="lastName">Uzvārds</label>
-            <input type="text" id="input-last-name" class="glass-input" required maxlength="60" data-i18n-placeholder="lastNamePh" placeholder="Piem., Bērziņš" />
-          </div>
-
-          <div class="form-group">
-            <div class="label-row">
-              <label for="input-contact" data-i18n="contactLabel">Kontakti (telefons vai e-pasts)</label>
-              <span id="contact-type-hint" class="contact-hint"></span>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="input-ad-type" data-i18n="adTypeLabel">Sludinājuma veids</label>
+              <select id="input-ad-type" class="glass-input glass-select" required>
+                <option value="offer" data-i18n="adTypeOffer">Piedāvāju pakalpojumu</option>
+                <option value="collab" data-i18n="adTypeCollab">Meklēju sadarbību</option>
+              </select>
             </div>
-            <input type="text" id="input-contact" class="glass-input" required maxlength="100" data-i18n-placeholder="contactPh" placeholder="+371 20000000 vai vards@gmail.com" />
+
+            <div class="form-group">
+              <label for="input-price" data-i18n="priceLabel">Cena</label>
+              <input
+                type="text"
+                id="input-price"
+                class="glass-input"
+                maxlength="40"
+                data-i18n-placeholder="pricePh"
+                placeholder="Piem., 10 € / Bezmaksas"
+              />
+            </div>
           </div>
 
           <div class="form-group">
-            <label data-i18n="skillsLabel">Prasmes</label>
-            <button type="button" id="btn-open-skills-modal" class="glass-btn full-width select-skills-btn">
-              <span data-i18n="chooseSkills">Izvēlēties prasmes</span>
-              <span id="selected-skills-count" class="count-pill">0</span>
-            </button>
-            <div id="selected-skills-preview" class="chips-container"></div>
+            <label for="input-title" data-i18n="serviceTitleLabel">Pakalpojuma nosaukums</label>
+            <input
+              type="text"
+              id="input-title"
+              class="glass-input"
+              required
+              maxlength="100"
+              data-i18n-placeholder="serviceTitlePh"
+              placeholder="Piemēram, palīdzība ģeometrijā"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="input-category" data-i18n="categoryLabel">Nozare</label>
+            <select id="input-category" class="glass-input glass-select" required></select>
+          </div>
+
+          <div class="form-group">
+            <label for="input-topic" data-i18n="topicLabel">Tēma (pēc izvēles)</label>
+            <select id="input-topic" class="glass-input glass-select" disabled></select>
+          </div>
+
+          <div id="custom-topic-wrap" class="form-group hidden">
+            <label for="input-custom-topic" data-i18n="customTopicLabel">Tava tēma</label>
+            <input
+              type="text"
+              id="input-custom-topic"
+              class="glass-input"
+              maxlength="60"
+              data-i18n-placeholder="customTopicPh"
+              placeholder="Ieraksti savu tēmu..."
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="input-profile-type" data-i18n="profileTypeLabel">Profila tips</label>
+            <select id="input-profile-type" class="glass-input glass-select" required>
+              <option value="" data-i18n="chooseProfileType">Izvēlies profilu</option>
+              <option value="student" data-i18n="profileStudent">Skolēns</option>
+              <option value="alumni" data-i18n="profileAlumni">Absolvents</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="input-author-name" data-i18n="authorNameLabel">Vārds vai segvārds</label>
+            <input
+              type="text"
+              id="input-author-name"
+              class="glass-input"
+              required
+              maxlength="80"
+              data-i18n-placeholder="authorNamePh"
+              placeholder="Piem., Reinis B."
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="input-email" data-i18n="emailLabel">E-pasta adrese</label>
+            <input
+              type="email"
+              id="input-email"
+              class="glass-input"
+              maxlength="100"
+              data-i18n-placeholder="emailPh"
+              placeholder="vards@gmail.com"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="input-phone" data-i18n="phoneLabel">Tālruņa numurs</label>
+            <input
+              type="tel"
+              id="input-phone"
+              class="glass-input"
+              maxlength="30"
+              placeholder="+371"
+            />
+            <p class="field-hint" data-i18n="contactNote">Norādi vismaz vienu kontaktu, pa kuru ar tevi var sazināties.</p>
+          </div>
+
+          <div class="form-group">
+            <label for="input-description" data-i18n="descriptionLabel">Apraksts</label>
+            <textarea
+              id="input-description"
+              class="glass-input glass-textarea"
+              rows="4"
+              maxlength="800"
+              data-i18n-placeholder="descriptionPh"
+              placeholder="Ko piedāvā un kā pakalpojums notiek?"
+            ></textarea>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="input-gift-suitable" />
+            <span data-i18n="giftSuitableLabel">Piemērots dāvanām vai svētkiem</span>
+          </label>
+
+          <div class="form-group">
+            <label for="input-image" data-i18n="imageLabel">Attēls (pēc izvēles)</label>
+            <input
+              type="file"
+              id="input-image"
+              class="glass-input file-input"
+              accept="image/jpeg,image/png,image/webp"
+            />
+            <p class="field-hint" data-i18n="imageHint">JPG, PNG vai WebP, līdz 10 MB.</p>
+            <div id="image-preview-wrap" class="image-preview-wrap hidden">
+              <img id="image-preview-img" src="" alt="Priekšskatījums" />
+              <button type="button" id="btn-remove-image" class="icon-close preview-remove" aria-label="Noņemt attēlu">✕</button>
+            </div>
           </div>
 
           <button type="submit" id="btn-submit-form" class="glass-btn primary-btn full-width" data-i18n="submitBtn">
-            Iesniegt apstiprināšanai
+            Publicēt sludinājumu
           </button>
         </form>
 
@@ -160,58 +253,29 @@
           <div class="avatar-circle" id="profile-avatar">OV</div>
           <div>
             <h1 class="section-title" data-i18n="profileTitle">Mans profils</h1>
-            <p class="section-subtitle" data-i18n="profileSubtitle">Tava iesūtītā informācija šajā ierīcē</p>
+            <p class="section-subtitle" data-i18n="profileSubtitle">Saglabāts automātiski šajā ierīcē</p>
           </div>
         </div>
 
         <div id="profile-content" class="profile-content"></div>
       </div>
+
+      <!-- Lietotāja iesūtītie sludinājumi -->
+      <div id="my-submissions-section" class="submissions-section hidden">
+        <h2 class="sub-heading" data-i18n="mySubmissionsTitle">Mani iesūtītie sludinājumi</h2>
+        <div id="my-submissions-list" class="listings-grid"></div>
+      </div>
     </section>
   </main>
 
-  <!-- MODĀLAIS LOGS: FILTRĒŠANA PĒC KATEGORIJAS -->
+  <!-- MODĀLAIS LOGS: FILTRĒŠANA PĒC NOZARES -->
   <div id="filter-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
     <div class="glass-card modal-box">
       <div class="modal-header">
-        <h2 data-i18n="filterTitle">Filtrēt pēc kategorijas</h2>
+        <h2 data-i18n="filterTitle">Filtrēt pēc nozares</h2>
         <button type="button" class="icon-close" data-close-modal="filter-modal" aria-label="Aizvērt">✕</button>
       </div>
-      <div id="filter-categories-list" class="modal-list"></div>
-    </div>
-  </div>
-
-  <!-- MODĀLAIS LOGS: DAUDZLĪMEŅU PRASMJU IZVĒLNE -->
-  <div id="skills-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
-    <div class="glass-card modal-box modal-tall">
-      <div class="modal-header">
-        <button type="button" id="btn-skills-back" class="glass-btn small-btn hidden">← <span data-i18n="back">Atpakaļ</span></button>
-        <h2 id="skills-modal-title" data-i18n="chooseSkills">Izvēlēties prasmes</h2>
-        <button type="button" class="icon-close" data-close-modal="skills-modal" aria-label="Aizvērt">✕</button>
-      </div>
-
-      <div id="skills-breadcrumb" class="breadcrumb"></div>
-      <div id="skills-modal-body" class="modal-list scrollable"></div>
-
-      <!-- Pašā apakšā "+" poga savas prasmes pievienošanai -->
-      <div class="custom-skill-box">
-        <div id="custom-skill-input-row" class="custom-skill-row hidden">
-          <input
-            type="text"
-            id="input-custom-skill"
-            class="glass-input"
-            maxlength="50"
-            data-i18n-placeholder="customSkillPh"
-            placeholder="Ieraksti savu prasmi..."
-          />
-          <button type="button" id="btn-save-custom-skill" class="glass-btn primary-btn small-btn" data-i18n="add">Pievienot</button>
-        </div>
-        <div class="modal-footer-actions">
-          <button type="button" id="btn-toggle-custom-skill" class="glass-btn small-btn">
-            + <span data-i18n="addCustomSkill">Pievienot savu prasmi</span>
-          </button>
-          <button type="button" id="btn-done-skills" class="glass-btn primary-btn small-btn" data-i18n="done">Gatavs</button>
-        </div>
-      </div>
+      <div id="filter-categories-list" class="modal-list scrollable"></div>
     </div>
   </div>
 
