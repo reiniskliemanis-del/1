@@ -1,7 +1,7 @@
 // =====================================================================
 // 1. SUPABASE KONFIGURĀCIJA — IELĪMĒ SAVAS ATSLĒGAS ŠEIT
 // =====================================================================
-const const SUPABASE_URL = "https://gcgbzqrhgtdvshttcovp.supabase.co";
+const SUPABASE_URL = "https://gcgbzqrhgtdvshttcovp.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_czug7JnGiNbOt9a5P5G8_A_tX6JUnYF";
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
