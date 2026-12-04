@@ -11,10 +11,6 @@ const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 // =====================================================================
 const I18N = {
   lv: {
-    headerTag: "Prasmju katalogs",
-    heroEyebrow: "OGRES VALSTS ĢIMNĀZIJA",
-    heroTitle: "Skolēnu un absolventu prasmju platforma",
-    heroDesc: "Atrodi palīdzību mācībās, radošajos projektos, sportā vai tehnoloģijās savā skolas kopienā.",
     filter: "Nozares",
     filterTitle: "Filtrēt pēc nozares",
     allCategories: "Visas nozares",
@@ -97,10 +93,6 @@ const I18N = {
     confirmDeleteProfile: "Vai tiešām vēlies dzēst saglabāto profilu no šīs ierīces?"
   },
   en: {
-    headerTag: "Skills Directory",
-    heroEyebrow: "OGRE STATE GYMNASIUM",
-    heroTitle: "Student & Alumni Skills Platform",
-    heroDesc: "Find help with studies, creative projects, sports, or technology within your school community.",
     filter: "Industries",
     filterTitle: "Filter by industry",
     allCategories: "All industries",
@@ -439,9 +431,126 @@ function toggleLanguage() {
 }
 
 // =====================================================================
+// Automātiska fona noņemšana logo.png attēlam (bez kvadrāta Dark Mode režīmā)
+// =====================================================================
+function initTransparentLogo() {
+  const img = document.getElementById("ovg-logo-img");
+  if (!img) return;
+
+  const process = () => {
+    if (!img.naturalWidth || !img.naturalHeight || img.dataset.processed === "1") return;
+    if (img.src.startsWith("data:image/svg+xml")) return;
+
+    try {
+      const w = img.naturalWidth;
+      const h = img.naturalHeight;
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0);
+
+      const imgData = ctx.getImageData(0, 0, w, h);
+      const d = imgData.data;
+
+      const bgR = d[0];
+      const bgG = d[1];
+      const bgB = d[2];
+      const bgA = d[3];
+
+      if (bgA < 250) {
+        img.dataset.processed = "1";
+        return;
+      }
+
+      const fgR = 239;
+      const fgG = 229;
+      const fgB = 224;
+      const dx = fgR - bgR;
+      const dy = fgG - bgG;
+      const dz = fgB - bgB;
+      const lenSq = dx * dx + dy * dy + dz * dz;
+
+      if (lenSq < 500) {
+        img.dataset.processed = "1";
+        return;
+      }
+
+      let minX = w;
+      let minY = h;
+      let maxX = 0;
+      let maxY = 0;
+      let hasVisible = false;
+
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const idx = (y * w + x) * 4;
+          const r = d[idx];
+          const g = d[idx + 1];
+          const b = d[idx + 2];
+
+          const dot = (r - bgR) * dx + (g - bgG) * dy + (b - bgB) * dz;
+          const tVal = dot / lenSq;
+
+          let alpha = 0;
+          if (tVal > 0.1) {
+            alpha = tVal >= 0.9 ? 255 : Math.round(((tVal - 0.1) / 0.8) * 255);
+          }
+
+          d[idx] = fgR;
+          d[idx + 1] = fgG;
+          d[idx + 2] = fgB;
+          d[idx + 3] = alpha;
+
+          if (alpha > 20) {
+            hasVisible = true;
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+
+      ctx.putImageData(imgData, 0, 0);
+
+      if (hasVisible && maxX > minX && maxY > minY) {
+        const pad = 4;
+        const cropX = Math.max(0, minX - pad);
+        const cropY = Math.max(0, minY - pad);
+        const cropW = Math.min(w - cropX, maxX - minX + pad * 2);
+        const cropH = Math.min(h - cropY, maxY - minY + pad * 2);
+
+        const outCanvas = document.createElement("canvas");
+        outCanvas.width = cropW;
+        outCanvas.height = cropH;
+        const outCtx = outCanvas.getContext("2d");
+        outCtx.drawImage(canvas, cropX, cropY, cropW, cropH, 0, 0, cropW, cropH);
+
+        img.dataset.processed = "1";
+        img.src = outCanvas.toDataURL("image/png");
+      } else {
+        img.dataset.processed = "1";
+        img.src = canvas.toDataURL("image/png");
+      }
+    } catch {
+      // Atstājam oriģinālo attēlu, ja pārlūks ierobežo canvas
+    }
+  };
+
+  if (img.complete) {
+    process();
+  } else {
+    img.addEventListener("load", process, { once: true });
+  }
+}
+
+// =====================================================================
 // 5. PUBLISKĀ LAPA (index.html)
 // =====================================================================
 async function initPublicPage() {
+  initTransparentLogo();
+
   const header = document.getElementById("main-header");
   let lastScrollY = window.scrollY;
   window.addEventListener("scroll", () => {
